@@ -28,10 +28,12 @@ const cormorant = Cormorant_Garamond({
 });
 
 const appName = "МЕлена";
+const siteUrl = "https://melenasalon.github.io";
+const siteTitle = `${appName} — студия косметологии и перманентного макияжа в Омске и Калачинске`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://github.io"),
-  title: `${appName} — студия косметологии и перманентного макияжа в Омске и Калачинске`,
+  metadataBase: new URL(siteUrl),
+  title: siteTitle,
   description: studio.description,
   icons: {
     icon: "/favicon.svg",
@@ -42,26 +44,19 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "ru_RU",
-    url: "https://github.io/",
+    url: `${siteUrl}/`,
     siteName: studio.name,
-    title: `${appName} — студия косметологии и перманентного макияжа в Омске и Калачинске`,
+    title: siteTitle,
     description: studio.description,
     images: [
       {
-        url: "/assets/master-elena.png",
+        url: `${siteUrl}/assets/master-elena.png`,
+        width: 800,
+        height: 1000,
         alt: "Елена — мастер студии красоты МЕлена",
       },
     ],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: `${appName} — студия косметологии и перманентного макияжа в Омске и Калачинске`,
-    description: studio.description,
-    images: ["/assets/master-elena.png"],
-  },
-};
-
-
 
 export default function RootLayout({
   children,

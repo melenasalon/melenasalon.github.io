@@ -32,7 +32,11 @@ const appName = "МЕлена";
 export const metadata: Metadata = {
   title: `${appName} — студия косметологии и перманентного макияжа в Омске и Калачинске`,
   description: studio.description,
+  icons: {
+    icon: "/favicon.svg",
+  },
 };
+
 
 export default function RootLayout({
   children,

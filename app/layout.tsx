@@ -30,12 +30,37 @@ const cormorant = Cormorant_Garamond({
 const appName = "МЕлена";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://github.io"),
   title: `${appName} — студия косметологии и перманентного макияжа в Омске и Калачинске`,
   description: studio.description,
   icons: {
     icon: "/favicon.svg",
   },
+  verification: {
+    yandex: "775adc67b7bf55c0",
+  },
+  openGraph: {
+    type: "website",
+    locale: "ru_RU",
+    url: "https://github.io/",
+    siteName: studio.name,
+    title: `${appName} — студия косметологии и перманентного макияжа в Омске и Калачинске`,
+    description: studio.description,
+    images: [
+      {
+        url: "/assets/master-elena.png",
+        alt: "Елена — мастер студии красоты МЕлена",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${appName} — студия косметологии и перманентного макияжа в Омске и Калачинске`,
+    description: studio.description,
+    images: ["/assets/master-elena.png"],
+  },
 };
+
 
 
 export default function RootLayout({

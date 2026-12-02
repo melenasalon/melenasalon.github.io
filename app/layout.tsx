@@ -30,9 +30,10 @@ const cormorant = Cormorant_Garamond({
 const appName = "МЕлена";
 
 export const metadata: Metadata = {
-  title: `${appName} — студия красоты`,
-  description: studio.description,
+  title: "МЕлена — студия косметологии и перманентного макияжа в Омске и Калачинске",
+  description: "Косметология, перманентный макияж и пирсинг в камерной студии Елены. Бережный уход, сертифицированные препараты и личное сопровождение мастера с 10-летним опытом.",
 };
+
 
 export default function RootLayout({
   children,

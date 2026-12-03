@@ -35,7 +35,7 @@ export const navItems = [
 ];
 
 export const master = {
-  name: "Елена",
+  name: "Елена Миненкова",
   role: "Мастер студии · косметолог, специалист по перманентному макияжу",
   experience: "более 10 лет",
   intro:

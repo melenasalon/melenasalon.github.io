@@ -6,6 +6,7 @@ import { Cormorant_Garamond, Geist } from "next/font/google";
 import { Clock, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BridgeProvider } from "@/components/bridge-provider";
+import { ScrollToTop } from "@/components/scroll-to-top";
 import { Toaster } from "@/components/ui/sonner";
 import {
   locations,

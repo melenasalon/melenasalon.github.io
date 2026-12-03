@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   Award,
+  BadgeCheck,
   Clock,
   Ear,
   Gem,
@@ -8,6 +9,7 @@ import {
   Heart,
   Leaf,
   MapPin,
+  Medal,
   MessageCircle,
   Palette,
   Phone,
@@ -16,15 +18,18 @@ import {
   ShieldCheck,
   Sparkles,
   Syringe,
+  Trophy,
 } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { Card, CardContent } from "@/components/ui/card";
 import { Gallery } from "@/components/gallery";
+import { CertificatesGallery } from "@/components/certificates-gallery";
 import { Reviews } from "@/components/reviews";
 import {
   advantages,
+  awards,
   directions,
   giftCertificates,
   locations,
@@ -44,6 +49,14 @@ const masterApproachIcons = {
   sparkles: Sparkles,
   leaf: Leaf,
   shield: ShieldCheck,
+} as const;
+
+const awardIcons = {
+  trophy: Trophy,
+  medal: Medal,
+  badge: BadgeCheck,
+  award: Award,
+  syringe: Syringe,
 } as const;
 
 const directionIcons = {
@@ -236,6 +249,73 @@ export default function HomePage() {
                 </a>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="awards"
+        className="scroll-mt-24 bg-background py-20 sm:py-24"
+      >
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl space-y-3 text-center">
+            <p className="text-xs uppercase tracking-[0.28em] text-muted-foreground">
+              {awards.eyebrow}
+            </p>
+            <h2 className="font-serif text-4xl leading-tight text-foreground sm:text-5xl">
+              {awards.title}
+            </h2>
+            <p className="text-base leading-relaxed text-muted-foreground">
+              {awards.description}
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-5 sm:grid-cols-2">
+            {awards.items.map((item) => {
+              const Icon = awardIcons[item.icon];
+              return (
+                <Card
+                  key={item.title}
+                  className="card-hover h-full rounded-2xl border border-border/70 bg-card/90 py-0 shadow-sm"
+                >
+                  <CardContent className="flex h-full flex-col gap-4 p-6 sm:p-7">
+                    <div className="flex items-start justify-between gap-4">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/12">
+                        <Icon className="size-5 text-foreground" />
+                      </span>
+                      <span className="rounded-full border border-primary/30 bg-background/70 px-3 py-1 text-xs font-medium text-muted-foreground">
+                        {item.year}
+                      </span>
+                    </div>
+                    <div className="space-y-1.5">
+                      <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                        {item.category}
+                      </p>
+                      <h3 className="font-serif text-2xl leading-snug text-foreground">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm leading-relaxed text-muted-foreground">
+                        {item.description}
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+
+          <div className="mt-6 rounded-3xl border border-primary/25 bg-secondary/50 p-6 sm:p-8">
+            <div className="flex items-center gap-3">
+              <BadgeCheck className="size-5 text-primary" />
+              <h3 className="font-serif text-2xl leading-snug text-foreground">
+                Сертификаты и обучение
+              </h3>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Дипломы конкурсов и сертификаты обучения — нажмите на документ,
+              чтобы рассмотреть его крупным планом.
+            </p>
+            <CertificatesGallery />
           </div>
         </div>
       </section>

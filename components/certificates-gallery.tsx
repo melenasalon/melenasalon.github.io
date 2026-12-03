@@ -1,0 +1,201 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  X,
+} from "lucide-react";
+
+import { awards } from "@/lib/data";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog";
+
+const CERTIFICATES_PAGE_SIZE_DESKTOP = 6;
+const CERTIFICATES_PAGE_SIZE_MOBILE = 4;
+
+type Certificate = (typeof awards.certificates)[number];
+
+function getCertificateAlt(certificate: Certificate) {
+  return "alt" in certificate
+    ? certificate.alt
+    : `${certificate.title} — ${certificate.issuer}`;
+}
+
+export function CertificatesGallery() {
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [pageSize, setPageSize] = useState(CERTIFICATES_PAGE_SIZE_DESKTOP);
+  const [visibleCount, setVisibleCount] = useState(
+    CERTIFICATES_PAGE_SIZE_DESKTOP
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 768px)");
+
+    const applyPageSize = () => {
+      const nextPageSize = mediaQuery.matches
+        ? CERTIFICATES_PAGE_SIZE_DESKTOP
+        : CERTIFICATES_PAGE_SIZE_MOBILE;
+      setPageSize(nextPageSize);
+      setVisibleCount(nextPageSize);
+    };
+
+    applyPageSize();
+    mediaQuery.addEventListener("change", applyPageSize);
+
+    return () => mediaQuery.removeEventListener("change", applyPageSize);
+  }, []);
+
+  const certificates = awards.certificates;
+  const visibleCertificates = certificates.slice(0, visibleCount);
+  const hasMoreCertificates = certificates.length > visibleCount;
+  const activeCertificate =
+    activeIndex === null ? null : certificates[activeIndex];
+
+  const showPrevious = () => {
+    setActiveIndex((index) =>
+      index === null
+        ? null
+        : (index - 1 + certificates.length) % certificates.length
+    );
+  };
+
+  const showNext = () => {
+    setActiveIndex((index) =>
+      index === null ? null : (index + 1) % certificates.length
+    );
+  };
+
+  return (
+    <div className="mt-8">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+        {visibleCertificates.map((certificate, index) => (
+          <button
+            key={certificate.src}
+            type="button"
+            onClick={() => setActiveIndex(index)}
+            aria-label={`Открыть документ «${certificate.title}» крупным планом`}
+            className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-border/70 bg-card text-left shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40 hover:shadow-lg"
+          >
+            <Image
+              src={certificate.src}
+              alt={getCertificateAlt(certificate)}
+              fill
+              sizes="(max-width: 640px) 50vw, 33vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/10 to-transparent"
+            />
+            <span className="absolute inset-x-0 bottom-0 p-3 text-background sm:p-4">
+              <span className="block text-[10px] uppercase tracking-[0.2em] text-background/70">
+                {certificate.category} · {certificate.year}
+              </span>
+              <span className="mt-1 block font-serif text-sm leading-snug sm:text-base">
+                {certificate.title}
+              </span>
+            </span>
+            <span className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-full bg-background/90 text-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+              <ArrowUpRight className="size-4" />
+            </span>
+          </button>
+        ))}
+      </div>
+
+      {hasMoreCertificates ? (
+        <div className="mt-8 flex justify-center">
+          <Button
+            type="button"
+            variant="outline"
+            size="lg"
+            onClick={() => setVisibleCount((count) => count + pageSize)}
+          >
+            Показать еще
+            <ChevronDown className="size-4" />
+          </Button>
+        </div>
+      ) : null}
+
+      <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+        {awards.note}
+      </p>
+
+      <Dialog
+        open={activeCertificate !== null}
+        onOpenChange={(open) => {
+          if (!open) setActiveIndex(null);
+        }}
+      >
+        <DialogContent className="max-w-4xl border-0 bg-transparent p-0 shadow-none">
+          {activeCertificate ? (
+            <figure className="overflow-hidden rounded-[1.5rem] border border-background/20 bg-background shadow-2xl">
+              <button
+                type="button"
+                aria-label="Закрыть просмотр"
+                onClick={() => setActiveIndex(null)}
+                className="relative flex max-h-[74vh] w-full cursor-zoom-out items-center justify-center bg-foreground/95 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
+              >
+                <Image
+                  src={activeCertificate.src}
+                  alt={getCertificateAlt(activeCertificate)}
+                  width={activeCertificate.width}
+                  height={activeCertificate.height}
+                  className="h-auto max-h-[74vh] w-auto max-w-full object-contain"
+                />
+              </button>
+              <figcaption className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+                <div className="space-y-1">
+                  <DialogTitle>{activeCertificate.title}</DialogTitle>
+                  <DialogDescription>
+                    {activeCertificate.issuer} · {activeCertificate.year}
+                  </DialogDescription>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    aria-label="Предыдущий документ"
+                    onClick={showPrevious}
+                  >
+                    <ChevronLeft className="size-4" />
+                  </Button>
+                  <span className="min-w-16 text-center text-xs tabular-nums text-muted-foreground">
+                    {(activeIndex ?? 0) + 1} / {certificates.length}
+                  </span>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    aria-label="Следующий документ"
+                    onClick={showNext}
+                  >
+                    <ChevronRight className="size-4" />
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Закрыть просмотр"
+                    onClick={() => setActiveIndex(null)}
+                  >
+                    <X className="size-4" />
+                  </Button>
+                </div>
+              </figcaption>
+            </figure>
+          ) : null}
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}

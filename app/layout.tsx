@@ -32,7 +32,7 @@ const appName = "МЕлена";
 const siteTitle = `${appName} — студия косметологии и перманентного макияжа в Омске и Калачинске`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://github.io"),
+  metadataBase: new URL("https://melenasalon.github.io"),
   title: siteTitle,
   description: studio.description,
   icons: {
@@ -44,13 +44,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "ru_RU",
-    url: "https://github.io",
+    url: "https://melenasalon.github.io",
     siteName: studio.name,
     title: siteTitle,
     description: studio.description,
     images: [
       {
-        url: "https://github.ioassets/og-elena.jpg",
+        url: "/assets/master-elena.png",
         width: 768,
         height: 1024,
         alt: "Елена — мастер студии красоты МЕлена",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: studio.description,
-    images: ["https://github.ioassets/og-elena.jpg"],
+    images: ["/assets/master-elena.png"],
   },
 };
 

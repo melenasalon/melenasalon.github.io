@@ -202,6 +202,12 @@ export default function RootLayout({
                     {workingHours[0].days}: {workingHours[0].time}
                   </span>
                 </li>
+                <li className="flex items-start gap-2">
+                  <Clock className="mt-0.5 size-4 shrink-0 text-primary" />
+                  <span>
+                    {workingHours[1].days}: {workingHours[1].time}
+                  </span>
+                </li>
               </ul>
             </div>
           </div>

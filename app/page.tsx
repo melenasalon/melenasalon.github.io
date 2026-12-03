@@ -558,7 +558,7 @@ export default function HomePage() {
 
           <div className="mt-12 overflow-hidden rounded-[2rem] border border-primary/25 bg-foreground text-background shadow-2xl shadow-foreground/20">
             <div className="grid gap-10 p-7 sm:p-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:p-14">
-              <div className="space-y-6">
+              <div className="flex flex-col gap-6">
                 <div className="space-y-3">
                   <p className="text-xs uppercase tracking-[0.3em] text-primary">
                     Запись
@@ -613,7 +613,7 @@ export default function HomePage() {
                   })}
                 </div>
 
-                <div className="flex flex-col gap-4 rounded-2xl border border-background/15 bg-background/5 p-5 sm:flex-row sm:items-center">
+                <div className="flex flex-1 flex-col gap-4 rounded-2xl border border-background/15 bg-background/5 p-5 sm:flex-row sm:items-center">
                   <a
                     href={socialLinks[0].href}
                     target="_blank"
@@ -644,7 +644,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="grid gap-4">
+              <div className="flex flex-col gap-4">
                 <div className="overflow-hidden rounded-2xl border border-background/15 bg-background/5">
                   <div
                     role="img"
@@ -711,7 +711,7 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-background/15 bg-background/5 p-5">
+                <div className="flex flex-1 flex-col rounded-2xl border border-background/15 bg-background/5 p-5">
                   <div className="flex items-center gap-3 text-background/60">
                     <Clock className="size-4 text-primary" />
                     <span className="text-xs uppercase tracking-[0.2em]">

@@ -293,6 +293,7 @@ export default function RootLayout({
           </div>
         </footer>
         <Toaster richColors position="top-right" />
+        <ScrollToTop />
       </body>
     </html>
   );

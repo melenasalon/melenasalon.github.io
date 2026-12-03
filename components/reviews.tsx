@@ -1,31 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, MapPin, Quote, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, MapPin, Quote } from "lucide-react";
 
-import { cn } from "@/lib/utils";
 import { reviews } from "@/lib/data";
-
-function Stars({ value, className }: { value: number; className?: string }) {
-  return (
-    <span
-      className={cn("inline-flex items-center gap-0.5", className)}
-      aria-hidden
-    >
-      {Array.from({ length: 5 }).map((_, index) => (
-        <Star
-          key={index}
-          className={cn(
-            "size-4",
-            index < Math.round(value)
-              ? "fill-primary text-primary"
-              : "fill-transparent text-muted-foreground/40"
-          )}
-        />
-      ))}
-    </span>
-  );
-}
 
 export function Reviews() {
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -110,7 +88,6 @@ export function Reviews() {
                     <p className="font-medium leading-snug text-foreground">
                       {review.name}
                     </p>
-                    <Stars value={review.rating} />
                   </div>
                 </div>
                 <Quote className="size-6 shrink-0 text-primary/40" />
@@ -129,9 +106,6 @@ export function Reviews() {
                     {review.date}
                   </p>
                 </div>
-                <span className="whitespace-nowrap font-serif text-lg text-foreground">
-                  {review.rating.toFixed(1).replace(".", ",")}
-                </span>
               </div>
             </article>
           ))}

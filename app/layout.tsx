@@ -71,7 +71,6 @@ export default function RootLayout({
       <body className="antialiased min-h-screen bg-background flex flex-col">
         <BridgeProvider />
         
-        <!-- Yandex.Metrika counter -->
         <script type="text/javascript">
             (function(m,e,t,r,i,k,a){
                 m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -83,7 +82,6 @@ export default function RootLayout({
             ym(114846681, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
         </script>
         <noscript><div><img src="https://mc.yandex.ru/watch/114846681" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-        <!-- /Yandex.Metrika counter -->
 
         <header className="sticky top-0 z-50 w-full border-b border-border/70 bg-background/85 backdrop-blur-md">
           <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-2.5 sm:px-6 lg:px-8">

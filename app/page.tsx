@@ -172,7 +172,7 @@ export default function HomePage() {
                 <div className="relative flex flex-col items-center gap-6">
                   <div className="relative w-full overflow-hidden rounded-[1.6rem] border border-primary/20 bg-secondary/50">
                     <Image
-                      src="assets/master-elena.png"
+                      src="assets/melena.jpg"
                       alt={`${master.name} — ${master.role}`}
                       width={960}
                       height={1280}

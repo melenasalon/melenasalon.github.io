@@ -172,8 +172,8 @@ export default function RootLayout({
               className="flex min-h-12 items-center gap-3"
               aria-label={`${appName} — на главную`}
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/40 bg-primary/10 font-serif text-xl leading-none text-foreground">
-                М
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/40 bg-primary/10 font-serif text-base leading-none text-foreground">
+                МE
               </span>
               <span className="leading-tight">
                 <span className="block text-[10px] uppercase tracking-[0.3em] text-muted-foreground">

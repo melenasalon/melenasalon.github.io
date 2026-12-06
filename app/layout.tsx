@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Script from "next/script";
+import { Snowfall } from "@/components/snowfall";
 import "./globals.css";
 import { Cormorant_Garamond, Geist } from "next/font/google";
 import { Clock, MapPin, MessageCircle, Phone, Send } from "lucide-react";
@@ -77,6 +78,7 @@ export default function RootLayout({
       className={cn("font-sans", geist.variable, cormorant.variable)}
     >
       <body className="antialiased min-h-screen bg-background flex flex-col">
+        <Snowfall />
         <Script id="yandex-metrika" strategy="afterInteractive">
           {`
             (function(m,e,t,r,i,k,a){

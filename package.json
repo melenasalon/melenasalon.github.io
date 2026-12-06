@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "dev:docker": "next dev -p 8080",
-    "build": "next build",
+    "build": "next build --webpack",
     "check": "npm run lint && npm run typecheck",
     "lint": "eslint .",
     "check:backlog": "tsx scripts/check-backlog.ts",

@@ -36,7 +36,7 @@ const ogDescription =
   "Камерная студия Елены Миненковой: увеличение губ, ботулинотерапия, пудровые брови, акварельные губы, межресничка и пирсинг. Стаж более 10 лет.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("melenasalon.github.io"),
+  metadataBase: new URL("https://melenasalon.github.io"),
   title: `${appName} — ${siteTitle}`,
   description: studio.description,
   icons: {

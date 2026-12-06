@@ -48,13 +48,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "ru_RU",
-    url: "melenasalon.github.io",
+    url: "https://melenasalon.github.io",
     siteName: studio.name,
     title: siteTitle,
     description: ogDescription,
     images: [
       {
-        url: "melenasalon.github.io/assets/og-elena.jpg",
+        url: "https://melenasalon.github.io/assets/og-elena.jpg",
         width: 1200,
         height: 630,
         alt: "Елена Миненкова — мастер студии красоты МЕлена",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: ogDescription,
-    images: ["melenasalon.github.io/assets/og-elena.jpg"],
+    images: ["https://melenasalon.github.io/assets/og-elena.jpg"],
   },
 };
 

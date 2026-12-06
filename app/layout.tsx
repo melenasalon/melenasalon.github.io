@@ -31,11 +31,13 @@ const cormorant = Cormorant_Garamond({
 });
 
 const appName = "МЕлена";
-const siteTitle = `${appName} — студия косметологии и перманентного макияжа в Омске и Калачинске`;
+const siteTitle = "Студия косметологии и перманентного макияжа в Омске и Калачинске";
+const ogDescription =
+  "Камерная студия Елены Миненковой: увеличение губ, ботулинотерапия, пудровые брови, акварельные губы, межресничка и пирсинг. Стаж более 10 лет.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://melenasalon.github.io"),
-  title: siteTitle,
+  metadataBase: new URL("melenasalon.github.io"),
+  title: `${appName} — ${siteTitle}`,
   description: studio.description,
   icons: {
     icon: "/favicon.svg",
@@ -46,24 +48,24 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "ru_RU",
-    url: "https://melenasalon.github.io",
+    url: "melenasalon.github.io",
     siteName: studio.name,
     title: siteTitle,
-    description: studio.description,
+    description: ogDescription,
     images: [
       {
-        url: "/assets/master-elena.png",
-        width: 768,
-        height: 1024,
-        alt: "Елена — мастер студии красоты МЕлена",
+        url: "melenasalon.github.io/assets/og-elena.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Елена Миненкова — мастер студии красоты МЕлена",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
-    description: studio.description,
-    images: ["/assets/master-elena.png"],
+    description: ogDescription,
+    images: ["melenasalon.github.io/assets/og-elena.jpg"],
   },
 };
 

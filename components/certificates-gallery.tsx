@@ -184,7 +184,7 @@ export function CertificatesGallery() {
           {isExpanded ? (
             <Button
               type="button"
-              variant="ghost"
+              variant="outline"
               size="lg"
               onClick={() => setVisibleCount(pageSize)}
             >

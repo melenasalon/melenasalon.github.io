@@ -9,6 +9,7 @@ import { Clock, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BridgeProvider } from "@/components/bridge-provider";
 import { ScrollToTop } from "@/components/scroll-to-top";
+import { FooterSnowdrift, Snowfall } from "@/components/snowfall";
 import { Toaster } from "@/components/ui/sonner";
 import {
   locations,
@@ -172,7 +173,7 @@ export default function RootLayout({
         <BridgeProvider />
         <SiteHeader appName={appName} />
         <main className="flex-1">{children}</main>
-        <footer className="border-t border-border/70 bg-secondary/40">
+        <footer className="relative overflow-hidden border-t border-border/70 bg-secondary/40 pb-14">
           <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
             <div className="space-y-4">
               <p className="font-serif text-2xl leading-snug text-foreground">
@@ -263,6 +264,7 @@ export default function RootLayout({
               © {new Date().getFullYear()} {appName}. Все права защищены.
             </div>
           </div>
+          <FooterSnowdrift />
         </footer>
         <Toaster richColors position="top-right" />
         <ScrollToTop />

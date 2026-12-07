@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   ArrowUpRight,
@@ -37,6 +37,7 @@ export function CertificatesGallery() {
   const [visibleCount, setVisibleCount] = useState(
     CERTIFICATES_PAGE_SIZE_DESKTOP
   );
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(min-width: 768px)");
@@ -61,6 +62,11 @@ export function CertificatesGallery() {
   const isExpanded = visibleCount > pageSize;
   const activeCertificate =
     activeIndex === null ? null : certificates[activeIndex];
+
+  const handleCollapse = () => {
+    setVisibleCount(pageSize);
+    containerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const showPrevious = () => {
     setActiveIndex((index) =>
@@ -110,7 +116,7 @@ export function CertificatesGallery() {
   }
 
   return (
-    <div className="mt-8">
+    <div ref={containerRef} className="mt-8 scroll-mt-28">
       <div
         className={`grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 ${
           isExpanded
@@ -186,7 +192,7 @@ export function CertificatesGallery() {
               type="button"
               variant="outline"
               size="lg"
-              onClick={() => setVisibleCount(pageSize)}
+              onClick={handleCollapse}
             >
               Скрыть
               <ChevronUp className="size-4" />
@@ -264,8 +270,5 @@ export function CertificatesGallery() {
               </figcaption>
             </figure>
           ) : null}
-        </DialogContent>
-      </Dialog>
-    </div>
-  );
+);
 }

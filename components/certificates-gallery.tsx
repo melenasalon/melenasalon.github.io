@@ -96,7 +96,7 @@ export function CertificatesGallery() {
               alt={getCertificateAlt(certificate)}
               fill
               sizes="(max-width: 640px) 50vw, 33vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              className="object-contain p-2 pb-16 transition-transform duration-500 group-hover:scale-105"
             />
             <span
               aria-hidden

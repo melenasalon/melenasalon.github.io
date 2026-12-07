@@ -19,7 +19,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-const CERTIFICATES_PAGE_SIZE_DESKTOP = 6;
+const CERTIFICATES_PAGE_SIZE_DESKTOP = 7;
 const CERTIFICATES_PAGE_SIZE_MOBILE = 4;
 
 type Certificate = (typeof awards.certificates)[number];
@@ -74,53 +74,90 @@ export function CertificatesGallery() {
     );
   };
 
+  const horizontals = visibleCertificates
+    .map((cert, originalIndex) => ({ cert, originalIndex }))
+    .filter(({ cert }) => cert.height <= cert.width);
+  const portraits = visibleCertificates
+    .map((cert, originalIndex) => ({ cert, originalIndex }))
+    .filter(({ cert }) => cert.height > cert.width);
+
+  const arrangedItems: {
+    cert: Certificate;
+    originalIndex: number;
+    spanClass: string;
+  }[] = [];
+  let hIdx = 0;
+  let pIdx = 0;
+
+  while (hIdx < horizontals.length || pIdx < portraits.length) {
+    for (let i = 0; i < 3 && hIdx < horizontals.length; i++) {
+      arrangedItems.push({ ...horizontals[hIdx++], spanClass: "sm:row-span-4" });
+    }
+    if (hIdx < horizontals.length) {
+      arrangedItems.push({ ...horizontals[hIdx++], spanClass: "sm:row-span-4" });
+    }
+    if (pIdx < portraits.length) {
+      arrangedItems.push({ ...portraits[pIdx++], spanClass: "sm:row-span-8" });
+    }
+    if (pIdx < portraits.length) {
+      arrangedItems.push({ ...portraits[pIdx++], spanClass: "sm:row-span-8" });
+    }
+    if (hIdx < horizontals.length) {
+      arrangedItems.push({ ...horizontals[hIdx++], spanClass: "sm:row-span-4" });
+    }
+  }
+
   return (
     <div className="mt-8">
-      <div className="columns-2 gap-3 sm:columns-3 sm:gap-4">
-        {visibleCertificates.map((certificate, index) => {
-          const isPortrait = certificate.height > certificate.width;
+      <div className="grid grid-cols-2 gap-3 sm:h-[680px] sm:grid-flow-col sm:grid-cols-3 sm:grid-rows-12 sm:gap-4">
+        {arrangedItems.map(
+          ({ cert: certificate, originalIndex, spanClass }, idx) => {
+            const isPortrait = certificate.height > certificate.width;
 
-          return (
-            <button
-              key={certificate.src}
-              type="button"
-              onClick={() => setActiveIndex(index)}
-              aria-label={`Открыть документ «${certificate.title}» крупным планом`}
-              style={
-                {
-                  "--glow-delay": `${((index * 2.7) % 7).toFixed(1)}s`,
-                  "--glow-duration": `${7.5 + (index % 4) * 1.3}s`,
-                } as React.CSSProperties
-              }
-              className={`certificate-glow group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-primary/30 bg-card text-left focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40 sm:mb-4 ${
-                isPortrait ? "aspect-[3/4]" : "aspect-[4/3]"
-              }`}
-            >
-              <Image
-                src={certificate.src}
-                alt={getCertificateAlt(certificate)}
-                fill
-                sizes="(max-width: 640px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/10 to-transparent"
-              />
-              <span className="absolute inset-x-0 bottom-0 p-3 text-background sm:p-4">
-                <span className="block text-[10px] uppercase tracking-[0.2em] text-background/70">
-                  {certificate.category} · {certificate.year}
+            return (
+              <button
+                key={certificate.src}
+                type="button"
+                onClick={() => setActiveIndex(originalIndex)}
+                aria-label={`Открыть документ «${certificate.title}» крупным планом`}
+                style={
+                  {
+                    "--glow-delay": `${((idx * 2.7) % 7).toFixed(1)}s`,
+                    "--glow-duration": `${7.5 + (idx % 4) * 1.3}s`,
+                  } as React.CSSProperties
+                }
+                className={`certificate-glow group relative overflow-hidden rounded-2xl border border-primary/30 bg-card text-left focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40 ${
+                  isPortrait
+                    ? "aspect-[3/4] sm:aspect-auto"
+                    : "aspect-[4/3] sm:aspect-auto"
+                } ${spanClass}`}
+              >
+                <Image
+                  src={certificate.src}
+                  alt={getCertificateAlt(certificate)}
+                  fill
+                  sizes="(max-width: 640px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/10 to-transparent"
+                />
+                <span className="absolute inset-x-0 bottom-0 p-3 text-background sm:p-4">
+                  <span className="block text-[10px] uppercase tracking-[0.2em] text-background/70">
+                    {certificate.category} · {certificate.year}
+                  </span>
+                  <span className="mt-1 block font-serif text-sm leading-snug sm:text-base">
+                    {certificate.title}
+                  </span>
                 </span>
-                <span className="mt-1 block font-serif text-sm leading-snug sm:text-base">
-                  {certificate.title}
+                <span className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-full bg-background/90 text-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <ArrowUpRight className="size-4" />
                 </span>
-              </span>
-              <span className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-full bg-background/90 text-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                <ArrowUpRight className="size-4" />
-              </span>
-            </button>
-          );
-        })}
+              </button>
+            );
+          }
+        )}
       </div>
 
       {hasMoreCertificates ? (

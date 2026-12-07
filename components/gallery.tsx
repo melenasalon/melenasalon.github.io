@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   ArrowUpRight,
   ChevronDown,
+  ChevronUp,
   Ear,
   Gem,
   LayoutGrid,
@@ -41,6 +42,7 @@ export function Gallery() {
   const [activeWorkId, setActiveWorkId] = useState<string | null>(null);
   const [pageSize, setPageSize] = useState(GALLERY_PAGE_SIZE_DESKTOP);
   const [visibleCount, setVisibleCount] = useState(GALLERY_PAGE_SIZE_DESKTOP);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(min-width: 1024px)");
@@ -69,14 +71,20 @@ export function Gallery() {
 
   const visibleWorks = categoryWorks.slice(0, visibleCount);
   const hasMoreWorks = categoryWorks.length > visibleCount;
+  const isExpanded = visibleCount > pageSize;
 
   const handleCategoryChange = (categoryId: GalleryCategoryId) => {
     setActiveCategoryId(categoryId);
     setVisibleCount(pageSize);
   };
 
+  const handleCollapse = () => {
+    setVisibleCount(pageSize);
+    containerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
-    <div className="mt-10">
+    <div ref={containerRef} className="mt-10 scroll-mt-28">
       <div
         role="tablist"
         aria-label="Направления работ"
@@ -115,13 +123,19 @@ export function Gallery() {
         aria-labelledby={`gallery-tab-${activeCategoryId}`}
         className="mt-8 grid animate-in fade-in grid-cols-2 gap-3 duration-300 slide-in-from-bottom-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4"
       >
-        {visibleWorks.map((work) => (
+        {visibleWorks.map((work, index) => (
           <button
             key={work.id}
             type="button"
             onClick={() => setActiveWorkId(work.id)}
             aria-label={`Открыть работу «${work.title}» крупным планом`}
-            className="group relative aspect-square overflow-hidden rounded-2xl border border-border/70 bg-card text-left shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40 hover:shadow-lg"
+            style={
+              {
+                "--glow-delay": `${((index * 2.3) % 7).toFixed(1)}s`,
+                "--glow-duration": `${7.5 + (index % 4) * 1.3}s`,
+              } as React.CSSProperties
+            }
+            className="certificate-glow group relative aspect-square overflow-hidden rounded-2xl border border-primary/30 bg-card text-left focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
           >
             <Image
               src={work.image}
@@ -146,17 +160,30 @@ export function Gallery() {
         ))}
       </div>
 
-      {hasMoreWorks ? (
-        <div className="mt-8 flex justify-center">
-          <Button
-            type="button"
-            variant="outline"
-            size="lg"
-            onClick={() => setVisibleCount((count) => count + pageSize)}
-          >
-            Показать еще
-            <ChevronDown className="size-4" />
-          </Button>
+      {hasMoreWorks || isExpanded ? (
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          {hasMoreWorks ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              onClick={() => setVisibleCount((count) => count + pageSize)}
+            >
+              Показать еще
+              <ChevronDown className="size-4" />
+            </Button>
+          ) : null}
+          {isExpanded ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              onClick={handleCollapse}
+            >
+              Скрыть
+              <ChevronUp className="size-4" />
+            </Button>
+          ) : null}
         </div>
       ) : null}
 
@@ -168,7 +195,7 @@ export function Gallery() {
       >
         <DialogContent className="max-w-3xl border-0 bg-transparent p-0 shadow-none">
           {activeWork ? (
-            <figure className="overflow-hidden rounded-[1.5rem] border border-background/20 bg-background shadow-2xl">
+            <figure className="certificate-glow overflow-hidden rounded-[1.5rem] border border-primary/40 bg-background shadow-2xl">
               <div
                 role="button"
                 tabIndex={0}

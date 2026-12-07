@@ -27,6 +27,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Gallery } from "@/components/gallery";
 import { CertificatesGallery } from "@/components/certificates-gallery";
 import { Reviews } from "@/components/reviews";
+import { GlowTitle } from "@/components/glow-title";
 import {
   advantages,
   awards,
@@ -94,9 +95,10 @@ export default function HomePage() {
                 Эстетика и уход
               </span>
               <div className="space-y-3">
-                <h1 className="font-serif text-5xl leading-[0.98] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-                  Студия красоты МЕлена
-                </h1>
+                <GlowTitle
+                  text={studio.name}
+                  className="font-serif text-4xl leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl"
+                />
                 <p className="font-serif text-2xl leading-snug text-foreground/85 sm:text-3xl">
                   Профессиональная косметика и персональный подход
                 </p>

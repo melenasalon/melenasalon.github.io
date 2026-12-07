@@ -264,5 +264,5 @@
   mask-composite: exclude;
   pointer-events: none;
   z-index: 20;
-  animation: certificate-border-flow 8s ease-in-out infinite;
+    animation: certificate-border-flow var(--glow-duration, 8s) ease-in-out var(--glow-delay, 0s) infinite;
 }

@@ -7,6 +7,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
   X,
 } from "lucide-react";
 
@@ -57,6 +58,7 @@ export function CertificatesGallery() {
   const certificates = awards.certificates;
   const visibleCertificates = certificates.slice(0, visibleCount);
   const hasMoreCertificates = certificates.length > visibleCount;
+  const isExpanded = visibleCount > pageSize;
   const activeCertificate =
     activeIndex === null ? null : certificates[activeIndex];
 
@@ -109,7 +111,13 @@ export function CertificatesGallery() {
 
   return (
     <div className="mt-8">
-      <div className="grid grid-cols-2 gap-3 sm:h-[680px] sm:grid-flow-col sm:grid-cols-3 sm:grid-rows-12 sm:gap-4">
+      <div
+        className={`grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 ${
+          isExpanded
+            ? "sm:grid-flow-dense sm:auto-rows-[52px]"
+            : "sm:h-[680px] sm:grid-flow-col sm:grid-rows-12"
+        }`}
+      >
         {arrangedItems.map(
           ({ cert: certificate, originalIndex, spanClass }, idx) => {
             const isPortrait = certificate.height > certificate.width;
@@ -160,17 +168,30 @@ export function CertificatesGallery() {
         )}
       </div>
 
-      {hasMoreCertificates ? (
-        <div className="mt-8 flex justify-center">
-          <Button
-            type="button"
-            variant="outline"
-            size="lg"
-            onClick={() => setVisibleCount((count) => count + pageSize)}
-          >
-            Показать еще
-            <ChevronDown className="size-4" />
-          </Button>
+      {hasMoreCertificates || isExpanded ? (
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          {hasMoreCertificates ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              onClick={() => setVisibleCount((count) => count + pageSize)}
+            >
+              Показать еще
+              <ChevronDown className="size-4" />
+            </Button>
+          ) : null}
+          {isExpanded ? (
+            <Button
+              type="button"
+              variant="ghost"
+              size="lg"
+              onClick={() => setVisibleCount(pageSize)}
+            >
+              Скрыть
+              <ChevronUp className="size-4" />
+            </Button>
+          ) : null}
         </div>
       ) : null}
 

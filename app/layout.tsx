@@ -188,13 +188,13 @@ export default function RootLayout({
                 </span>
               </span>
             </Link>
-            <nav aria-label="Навигация по разделам">
-              <ul className="flex items-center gap-1 overflow-x-auto">
+            <nav aria-label="Навигация по разделам" className="w-full lg:w-auto">
+              <ul className="flex items-center gap-1 overflow-x-auto pb-1 lg:pb-0 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {navItems.map((item) => (
-                  <li key={item.href}>
+                  <li key={item.href} className="shrink-0">
                     <a
                       href={item.href}
-                      className="inline-flex min-h-11 items-center rounded-full px-3 text-sm text-foreground/75 transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
+                      className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-2.5 text-xs text-foreground/75 transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40 sm:min-h-11 sm:px-3 sm:text-sm"
                     >
                       {item.label}
                     </a>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Script from "next/script";
 import { Snowfall } from "@/components/snowfall";
+import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 import { Cormorant_Garamond, Geist } from "next/font/google";
 import { Clock, MapPin, MessageCircle, Phone, Send } from "lucide-react";
@@ -169,41 +170,7 @@ export default function RootLayout({
         }}
         />        
         <BridgeProvider />
-        <header className="sticky top-0 z-50 w-full border-b border-border/70 bg-background/85 backdrop-blur-md">
-          <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-2.5 sm:px-6 lg:px-8">
-            <Link
-              href="/#about"
-              className="flex min-h-12 items-center gap-3"
-              aria-label={`${appName} — на главную`}
-            >
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/40 bg-primary/10 font-serif text-base leading-none text-foreground">
-                МE
-              </span>
-              <span className="leading-tight">
-                <span className="block text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-                  {studio.tagline}
-                </span>
-                <span className="block font-serif text-xl tracking-[0.16em] text-foreground">
-                  {appName}
-                </span>
-              </span>
-            </Link>
-            <nav aria-label="Навигация по разделам" className="w-full lg:w-auto">
-              <ul className="flex items-center gap-1 overflow-x-auto pb-1 lg:pb-0 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                {navItems.map((item) => (
-                  <li key={item.href} className="shrink-0">
-                    <a
-                      href={item.href}
-                      className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-2.5 text-xs text-foreground/75 transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40 sm:min-h-11 sm:px-3 sm:text-sm"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
-        </header>
+        <SiteHeader appName={appName} />
         <main className="flex-1">{children}</main>
         <footer className="border-t border-border/70 bg-secondary/40">
           <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">

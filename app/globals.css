@@ -223,7 +223,7 @@
   0% {
     background-position: 0% 0%;
   }
-  55% {
+  75% {
     background-position: 100% 100%;
   }
   100% {
@@ -264,5 +264,5 @@
   mask-composite: exclude;
   pointer-events: none;
   z-index: 20;
-  animation: certificate-border-flow 4.5s ease-in-out infinite;
+  animation: certificate-border-flow 8s ease-in-out infinite;
 }

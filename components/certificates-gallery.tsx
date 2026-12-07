@@ -83,6 +83,12 @@ export function CertificatesGallery() {
             type="button"
             onClick={() => setActiveIndex(index)}
             aria-label={`Открыть документ «${certificate.title}» крупным планом`}
+            style={
+              {
+                "--glow-delay": `${((index * 2.7) % 7).toFixed(1)}s`,
+                "--glow-duration": `${7.5 + (index % 4) * 1.3}s`,
+              } as React.CSSProperties
+            }
             className="certificate-glow group relative aspect-[3/4] overflow-hidden rounded-2xl border border-primary/30 bg-card text-left focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
           >
             <Image

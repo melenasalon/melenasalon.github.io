@@ -106,7 +106,7 @@ export default function HomePage() {
               <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                 Камерное пространство, где мастер с десятилетним опытом бережно
                 подчёркивает вашу индивидуальность с помощью проверенных
-                средств.
+                средств
               </p>
             </div>
 

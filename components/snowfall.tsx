@@ -651,12 +651,31 @@ export function FooterSnowdrift() {
         }
       }
 
-      animationId = requestAnimationFrame(draw);
-    };
+    let isVisible = false;
 
-    animationId = requestAnimationFrame(draw);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const nowVisible = entry.isIntersecting;
+        if (nowVisible && !isVisible) {
+          isVisible = true;
+          lastTime = performance.now();
+          if (!bunny.active && !santa.active) {
+            nextSpawnTime = Math.min(nextSpawnTime, lastTime + 2000);
+          }
+          animationId = requestAnimationFrame(draw);
+        } else if (!nowVisible && isVisible) {
+          isVisible = false;
+          cancelAnimationFrame(animationId);
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(canvas);
+
     return () => {
       cancelAnimationFrame(animationId);
+      observer.disconnect();
       window.removeEventListener("resize", onResize);
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointermove", onPointerMove);

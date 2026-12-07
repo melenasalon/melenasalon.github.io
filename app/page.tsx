@@ -28,6 +28,7 @@ import { Gallery } from "@/components/gallery";
 import { CertificatesGallery } from "@/components/certificates-gallery";
 import { Reviews } from "@/components/reviews";
 import { GlowTitle } from "@/components/glow-title";
+import { ShareButton } from "@/components/share-button";
 import {
   advantages,
   awards,
@@ -616,6 +617,7 @@ export default function HomePage() {
                       </a>
                     );
                   })}
+                 <ShareButton />
                 </div>
 
                 <div className="flex flex-1 flex-col gap-4 rounded-2xl border border-background/15 bg-background/5 p-5 sm:flex-row sm:items-center">

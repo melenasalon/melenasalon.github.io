@@ -217,15 +217,23 @@ export function Gallery() {
                   className="h-auto max-h-[74vh] w-auto max-w-full object-contain"
                 />
               </div>
-              <figcaption className="flex items-center justify-between gap-4 p-4 sm:p-5">
-                <div className="space-y-1">
+              <figcaption className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5">
+                <div className="space-y-1.5">
                   <DialogTitle>{activeWork.title}</DialogTitle>
-                  <DialogDescription>Работа студии МЕлена</DialogDescription>
+                  <DialogDescription className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                    Работа студии
+                  </DialogDescription>
                 </div>
-                <span className="hidden shrink-0 text-xs uppercase tracking-[0.2em] text-muted-foreground sm:block">
-                  Работа студии
-                </span>
+                <a
+                  href="#contacts"
+                  onClick={() => setActiveWorkId(null)}
+                  className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
+                >
+                  Записаться
+                  <ArrowUpRight className="size-4" />
+                </a>
               </figcaption>
+
             </figure>
           ) : null}
         </DialogContent>

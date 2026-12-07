@@ -134,19 +134,19 @@ export default function HomePage() {
 
             <div
               id="advantages"
-              className="grid scroll-mt-28 gap-3 sm:grid-cols-3"
+              className="grid max-w-2xl scroll-mt-28 gap-2.5 sm:grid-cols-3 sm:gap-3"
             >
               {advantages.map((item) => {
                 const Icon = advantageIcons[item.icon];
                 return (
                   <div
                     key={item.title}
-                    className="flex items-center gap-3.5 rounded-2xl border border-primary/25 bg-card/90 px-4 py-3.5 shadow-sm backdrop-blur-sm"
+                    className="flex items-center gap-2.5 rounded-2xl border border-primary/25 bg-card/90 px-3.5 py-3 shadow-sm backdrop-blur-sm"
                   >
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/12">
-                      <Icon className="size-5 text-primary" />
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/12">
+                      <Icon className="size-4 text-primary" />
                     </span>
-                    <p className="text-sm font-medium leading-snug text-foreground">
+                    <p className="text-xs font-medium leading-snug text-foreground sm:text-[13px]">
                       {item.title}
                     </p>
                   </div>

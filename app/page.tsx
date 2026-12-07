@@ -577,15 +577,15 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="space-y-6">
-                <div className="space-y-3">
+                           <div className="w-fit max-w-full space-y-5">
+                <div className="space-y-2.5">
                   <p className="text-xs uppercase tracking-[0.22em] text-background/55">
                     Телефон
                   </p>
-                  <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+                  <div className="flex flex-wrap items-center justify-between gap-4">
                     <a
                       href={studio.phoneHref}
-                      className="font-serif text-3xl tracking-tight text-background transition-colors hover:text-primary sm:text-4xl"
+                      className="font-serif text-3xl leading-none tracking-tight text-background transition-colors hover:text-primary sm:text-4xl"
                     >
                       {studio.phone}
                     </a>
@@ -602,7 +602,7 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   {socialLinks.map((link) => {
                     const Icon = socialIcons[link.label];
                     return (
@@ -613,15 +613,15 @@ export default function HomePage() {
                         rel="noopener noreferrer"
                         className={cn(
                           buttonVariants({ variant: "outline", size: "lg" }),
-                          "min-h-12 gap-3 rounded-full border-background/25 bg-transparent px-6 text-background hover:bg-background/10 hover:text-background"
+                          "min-h-12 w-full justify-center gap-2.5 rounded-full border-background/25 bg-transparent px-5 text-background hover:bg-background/10 hover:text-background"
                         )}
                       >
-                        <Icon className="mr-2 size-4 text-primary" />
+                        <Icon className="mr-1.5 size-4 text-primary" />
                         {link.label}
                       </a>
                     );
                   })}
-                  <ShareButton className="px-6" />
+                  <ShareButton className="w-full justify-center px-5" />
                 </div>
               </div>
 

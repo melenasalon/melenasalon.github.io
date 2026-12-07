@@ -1,19 +1,26 @@
-import type { CSSProperties } from "react";
+"use client";
 
-const SPARKLES = [
-  { top: "14%", left: "3%", size: 11, delay: "0.2s", dur: "3.4s" },
-  { top: "78%", left: "11%", size: 9, delay: "1.5s", dur: "4.1s" },
-  { top: "22%", left: "24%", size: 10, delay: "2.6s", dur: "3.7s" },
-  { top: "82%", left: "33%", size: 12, delay: "0.9s", dur: "4.4s" },
-  { top: "16%", left: "44%", size: 9, delay: "3.1s", dur: "3.5s" },
-  { top: "74%", left: "53%", size: 11, delay: "1.8s", dur: "4.0s" },
-  { top: "20%", left: "63%", size: 10, delay: "0.5s", dur: "3.8s" },
-  { top: "12%", left: "73%", size: 13, delay: "2.2s", dur: "3.3s" },
-  { top: "80%", left: "79%", size: 10, delay: "1.1s", dur: "4.2s" },
-  { top: "18%", left: "88%", size: 12, delay: "2.9s", dur: "3.6s" },
-  { top: "76%", left: "96%", size: 10, delay: "0.7s", dur: "3.9s" },
-  { top: "46%", left: "69%", size: 9, delay: "3.4s", dur: "4.3s" },
-];
+import { useEffect, useState, type CSSProperties } from "react";
+
+interface SparkleItem {
+  id: number;
+  top: string;
+  left: string;
+  size: number;
+  dur: number;
+  key: number;
+}
+
+function createSparkle(id: number): SparkleItem {
+  return {
+    id,
+    top: `${(Math.random() * 88 + 6).toFixed(1)}%`,
+    left: `${(Math.random() * 94 + 3).toFixed(1)}%`,
+    size: Math.floor(Math.random() * 5) + 9, // от 9 до 13 px
+    dur: Number((Math.random() * 1.6 + 2.8).toFixed(2)), // от 2.8 до 4.4 сек
+    key: Math.random(),
+  };
+}
 
 export function GlowTitle({
   text,
@@ -22,22 +29,49 @@ export function GlowTitle({
   text: string;
   className?: string;
 }) {
+  const [sparkles, setSparkles] = useState<SparkleItem[]>([]);
+
+  useEffect(() => {
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const count = 10;
+
+    for (let i = 0; i < count; i++) {
+      const startDelay = Math.random() * 3500;
+      const timer = setTimeout(() => {
+        setSparkles((prev) => {
+          const filtered = prev.filter((item) => item.id !== i);
+          return [...filtered, createSparkle(i)];
+        });
+      }, startDelay);
+      timers.push(timer);
+    }
+
+    return () => timers.forEach(clearTimeout);
+  }, []);
+
+  const handleCycleEnd = (id: number) => {
+    setSparkles((prev) =>
+      prev.map((item) => (item.id === id ? createSparkle(id) : item))
+    );
+  };
+
   return (
     <h1 className={`relative inline-block ${className}`}>
       {text}
       <span aria-hidden="true" className="pointer-events-none absolute inset-0">
-        {SPARKLES.map((s, idx) => (
+        {sparkles.map((s) => (
           <svg
-            key={idx}
+            key={`${s.id}-${s.key}`}
             viewBox="0 0 24 24"
             width={s.size}
             height={s.size}
+            onAnimationIteration={() => handleCycleEnd(s.id)}
             style={
               {
                 top: s.top,
                 left: s.left,
-                "--s-delay": s.delay,
-                "--s-dur": s.dur,
+                "--s-delay": "0s",
+                "--s-dur": `${s.dur}s`,
               } as CSSProperties
             }
             className="title-sparkle"

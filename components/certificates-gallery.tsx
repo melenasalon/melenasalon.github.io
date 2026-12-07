@@ -20,7 +20,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-const CERTIFICATES_PAGE_SIZE_DESKTOP = 7;
+const CERTIFICATES_PAGE_SIZE_DESKTOP = 8;
 const CERTIFICATES_PAGE_SIZE_MOBILE = 4;
 
 type Certificate = (typeof awards.certificates)[number];

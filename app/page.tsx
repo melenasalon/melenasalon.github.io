@@ -141,16 +141,19 @@ export default function HomePage() {
                 return (
                   <div
                     key={item.title}
-                    className="rounded-2xl border border-border/70 bg-background/65 p-4 backdrop-blur-sm"
+                    className="flex items-center gap-3.5 rounded-2xl border border-primary/25 bg-card/90 px-4 py-3.5 shadow-sm backdrop-blur-sm"
                   >
-                    <Icon className="size-5 text-primary" />
-                    <p className="mt-3 text-sm font-medium text-foreground">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/12">
+                      <Icon className="size-5 text-primary" />
+                    </span>
+                    <p className="text-sm font-medium leading-snug text-foreground">
                       {item.title}
                     </p>
                   </div>
                 );
               })}
             </div>
+
           </div>
         </div>
       </section>

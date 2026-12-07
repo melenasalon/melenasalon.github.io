@@ -16,8 +16,8 @@ function createSparkle(id: number): SparkleItem {
     id,
     top: `${(Math.random() * 88 + 6).toFixed(1)}%`,
     left: `${(Math.random() * 94 + 3).toFixed(1)}%`,
-    size: Math.floor(Math.random() * 5) + 9, // от 9 до 13 px
-    dur: Number((Math.random() * 1.6 + 2.8).toFixed(2)), // от 2.8 до 4.4 сек
+    size: Math.floor(Math.random() * 4) + 9, // от 9 до 12 px
+    dur: Number((Math.random() * 2.5 + 5.0).toFixed(2)), // медленно: от 5.0 до 7.5 сек
     key: Math.random(),
   };
 }
@@ -33,10 +33,10 @@ export function GlowTitle({
 
   useEffect(() => {
     const timers: ReturnType<typeof setTimeout>[] = [];
-    const count = 10;
+    const count = 5;
 
     for (let i = 0; i < count; i++) {
-      const startDelay = Math.random() * 3500;
+      const startDelay = Math.random() * 6000;
       const timer = setTimeout(() => {
         setSparkles((prev) => {
           const filtered = prev.filter((item) => item.id !== i);

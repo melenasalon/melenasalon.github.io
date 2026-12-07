@@ -18,7 +18,11 @@ export function ScrollToTop() {
       if (footer) {
         const footerTop = footer.getBoundingClientRect().top;
         const overlap = window.innerHeight - footerTop;
-        setBottomOffset(overlap > 0 ? overlap : 0);
+        const maxOffset =
+          window.innerWidth < 768
+            ? 115
+            : Math.max(0, window.innerHeight - 140);
+        setBottomOffset(overlap > 0 ? Math.min(overlap, maxOffset) : 0);
       }
     };
 

@@ -244,15 +244,15 @@
 .certificate-glow::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -1px;
   border-radius: inherit;
-  padding: 2px;
+  padding: 4px;
   background: linear-gradient(
     135deg,
     transparent 0%,
     transparent 38%,
     rgba(255, 245, 215, 0.95) 50%,
-    rgba(197, 171, 128, 0.7) 56%,
+    rgba(197, 171, 128, 0.75) 56%,
     transparent 68%,
     transparent 100%
   );
@@ -264,5 +264,5 @@
   mask-composite: exclude;
   pointer-events: none;
   z-index: 20;
-    animation: certificate-border-flow var(--glow-duration, 8s) ease-in-out var(--glow-delay, 0s) infinite;
+  animation: certificate-border-flow var(--glow-duration, 8s) ease-in-out var(--glow-delay, 0s) infinite;
 }

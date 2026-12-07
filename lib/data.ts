@@ -676,7 +676,7 @@ export const socialLinks = [
   },
   {
     label: "MAX",
-    href: "https://max.ru/+79502177971",
+    href: "max.ru/u/f9LHodD0cOLY96fWyGQj-qnvMV5XQcpK_AWG3LgkziVJu7ND3P2di4XRueI",
     handle: "Написать в MAX",
   },
 ] as const;

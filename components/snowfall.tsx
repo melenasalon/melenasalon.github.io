@@ -96,6 +96,13 @@ export function Snowfall() {
   );
 }
 
+interface Footprint {
+  x: number;
+  depth: number;
+  opacity: number;
+  dir: 1 | -1;
+}
+
 export function FooterSnowdrift() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -107,7 +114,7 @@ export function FooterSnowdrift() {
 
     let animationId: number;
     let width = (canvas.width = canvas.offsetWidth || window.innerWidth);
-    const height = (canvas.height = 56);
+    const height = (canvas.height = 96);
 
     const step = 4;
     const maxDrift = 40;
@@ -122,20 +129,37 @@ export function FooterSnowdrift() {
         const wave1 = Math.sin(i * 0.045 + p1) * 6;
         const wave2 = Math.cos(i * 0.11 + p2) * 3.5;
         const wave3 = Math.sin(i * 0.25 + p3) * 1.5;
-        return Math.max(10, 17 + wave1 + wave2 + wave3);
+        return Math.max(12, 19 + wave1 + wave2 + wave3);
       });
     };
 
     let baseDrift = createBaseDrift(width);
     let drift = baseDrift.map((h) => h + Math.random() * 4);
+    let footprints: Footprint[] = [];
 
+    const bunny = {
+      active: false,
+      x: -40,
+      dir: 1 as 1 | -1,
+      phase: 0,
+      nextSpawn: performance.now() + 4000,
+    };
     const onResize = () => {
       if (!canvas) return;
       width = canvas.width = canvas.offsetWidth || window.innerWidth;
       baseDrift = createBaseDrift(width);
       drift = baseDrift.map((h) => h + Math.random() * 4);
+      footprints = [];
     };
     window.addEventListener("resize", onResize);
+
+    const getSnowHeightAt = (x: number) => {
+      const col = Math.min(
+        drift.length - 1,
+        Math.max(0, Math.floor(x / step))
+      );
+      return drift[col] ?? 16;
+    };
 
     const addSnowToDrift = (x: number, size: number) => {
       const centerCol = Math.floor(x / step);
@@ -149,13 +173,93 @@ export function FooterSnowdrift() {
           drift[col] = Math.min(maxDrift, drift[col] + amount * weight);
         }
       }
+
+      for (const fp of footprints) {
+        if (Math.abs(fp.x - x) < 28) {
+          fp.opacity -= 0.08;
+        }
+      }
     };
 
-    const draw = () => {
+    const drawBunny = (
+      x: number,
+      y: number,
+      dir: 1 | -1,
+      hopSin: number
+    ) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(dir, 1);
+
+      const tilt = (hopSin - 0.35) * -0.22;
+      ctx.rotate(tilt);
+
+      ctx.shadowColor = "rgba(130, 105, 78, 0.5)";
+      ctx.shadowBlur = 7;
+      ctx.shadowOffsetY = 2;
+      ctx.fillStyle = "#ffffff";
+
+      ctx.beginPath();
+      ctx.arc(-13, -5, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.ellipse(-7 - hopSin * 4, -2 + hopSin * 2, 5.5, 2.6, -0.35, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.ellipse(-1, -7, 10.5 + hopSin * 1.5, 6.8 - hopSin * 0.8, -0.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.ellipse(8 + hopSin * 3, -3 + hopSin * 1.5, 4.2, 2.1, 0.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(9, -13, 5.4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.ellipse(5 - hopSin * 2, -22, 2.1, 7.2, -0.28 - hopSin * 0.15, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.ellipse(8 - hopSin * 1.5, -23, 2.2, 7.5, -0.12 - hopSin * 0.15, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "rgba(85, 68, 52, 0.85)";
+      ctx.beginPath();
+      ctx.arc(11.2, -13.6, 1.05, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    };
+
+    const drawFootprints = () => {
+      for (const fp of footprints) {
+        if (fp.opacity <= 0.01) continue;
+        const snowH = getSnowHeightAt(fp.x);
+        const y = height - snowH + fp.depth;
+
+        ctx.save();
+        ctx.translate(fp.x, y);
+        ctx.scale(fp.dir, 1);
+        ctx.fillStyle = `rgba(175, 152, 124, ${fp.opacity * 0.55})`;
+
+        ctx.beginPath();
+        ctx.ellipse(-4, 0, 3.8, 1.5, 0, 0, Math.PI * 2);
+        ctx.ellipse(2, 1.8, 3.6, 1.4, 0, 0, Math.PI * 2);
+        ctx.ellipse(7, -0.5, 2.2, 1.1, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    };
+
+    const draw = (now: number) => {
       ctx.clearRect(0, 0, width, height);
 
-      // Имитируем приземление снежинок в футер соразмерно интенсивности снегопада
-      if (Math.random() < 0.14) {
+      if (Math.random() < 0.15) {
         addSnowToDrift(Math.random() * width, Math.random() * 4 + 3);
       }
 
@@ -203,10 +307,56 @@ export function FooterSnowdrift() {
         ctx.restore();
       }
 
+      for (const fp of footprints) {
+        fp.opacity -= 0.0012;
+      }
+      footprints = footprints.filter((fp) => fp.opacity > 0.01);
+      drawFootprints();
+
+      if (!bunny.active && now >= bunny.nextSpawn) {
+        bunny.active = true;
+        bunny.dir = Math.random() < 0.5 ? 1 : -1;
+        bunny.x = bunny.dir === 1 ? -30 : width + 30;
+        bunny.phase = 0;
+      }
+
+      if (bunny.active) {
+        bunny.phase += 0.11;
+        const hopSin = Math.sin(bunny.phase);
+        const speed = 1.15 + hopSin * 1.45;
+        bunny.x += bunny.dir * speed;
+
+        if (bunny.phase >= Math.PI) {
+          bunny.phase = 0;
+          if (bunny.x > 10 && bunny.x < width - 10) {
+            footprints.push({
+              x: bunny.x,
+              depth: 4 + Math.random() * 3,
+              opacity: 0.85,
+              dir: bunny.dir,
+            });
+          }
+        }
+
+        const snowH = getSnowHeightAt(bunny.x);
+        const jumpHeight = hopSin * 15;
+        const bunnyY = height - snowH + 2 - jumpHeight;
+
+        drawBunny(bunny.x, bunnyY, bunny.dir, hopSin);
+
+        if (
+          (bunny.dir === 1 && bunny.x > width + 40) ||
+          (bunny.dir === -1 && bunny.x < -40)
+        ) {
+          bunny.active = false;
+          bunny.nextSpawn = now + 14000 + Math.random() * 16000;
+        }
+      }
+
       animationId = requestAnimationFrame(draw);
     };
 
-    draw();
+    animationId = requestAnimationFrame(draw);
     return () => {
       cancelAnimationFrame(animationId);
       window.removeEventListener("resize", onResize);
@@ -217,7 +367,7 @@ export function FooterSnowdrift() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-14 w-full"
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 w-full"
     />
   );
 }

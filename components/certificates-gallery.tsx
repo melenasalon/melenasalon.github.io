@@ -143,7 +143,7 @@ export function CertificatesGallery() {
       >
         <DialogContent className="max-w-4xl border-0 bg-transparent p-0 shadow-none">
           {activeCertificate ? (
-            <figure className="overflow-hidden rounded-[1.5rem] border border-background/20 bg-background shadow-2xl">
+            <figure className="certificate-glow overflow-hidden rounded-[1.5rem] border border-primary/40 bg-background shadow-2xl">
               <button
                 type="button"
                 aria-label="Закрыть просмотр"

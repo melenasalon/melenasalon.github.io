@@ -89,14 +89,14 @@ export function CertificatesGallery() {
                 "--glow-duration": `${7.5 + (index % 4) * 1.3}s`,
               } as React.CSSProperties
             }
-            className="certificate-glow group relative aspect-[3/4] overflow-hidden rounded-2xl border border-primary/30 bg-card text-left focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
+            className="certificate-glow group relative aspect-[4/3] overflow-hidden rounded-2xl border border-primary/30 bg-card text-left focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
           >
             <Image
               src={certificate.src}
               alt={getCertificateAlt(certificate)}
               fill
               sizes="(max-width: 640px) 50vw, 33vw"
-              className="object-contain p-2 pb-16 transition-transform duration-500 group-hover:scale-105"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
             <span
               aria-hidden

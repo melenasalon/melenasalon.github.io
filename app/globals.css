@@ -266,3 +266,19 @@
   z-index: 20;
   animation: certificate-border-flow var(--glow-duration, 8s) ease-in-out var(--glow-delay, 0s) infinite;
 }
+@keyframes letter-contour-glow {
+  0%, 35%, 100% {
+    text-shadow: 0 0 0 transparent;
+  }
+  50% {
+    text-shadow:
+      0 0 2px rgba(255, 255, 255, 0.95),
+      0 0 8px rgba(197, 171, 128, 0.85),
+      0 0 16px rgba(197, 171, 128, 0.45);
+  }
+}
+
+.glow-letter {
+  display: inline-block;
+  animation: letter-contour-glow var(--l-dur, 6s) ease-in-out var(--l-delay, 0s) infinite;
+}

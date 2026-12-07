@@ -114,7 +114,7 @@ export function FooterSnowdrift() {
 
     let animationId: number;
     let width = (canvas.width = canvas.offsetWidth || window.innerWidth);
-    const height = (canvas.height = 96);
+    const height = (canvas.height = 112);
 
     const step = 4;
     const maxDrift = 40;
@@ -140,18 +140,12 @@ export function FooterSnowdrift() {
     const bunny = {
       active: false,
       x: -40,
+      y: height - 20,
       dir: 1 as 1 | -1,
       phase: 0,
+      jumpAmp: 15,
       nextSpawn: performance.now() + 4000,
     };
-    const onResize = () => {
-      if (!canvas) return;
-      width = canvas.width = canvas.offsetWidth || window.innerWidth;
-      baseDrift = createBaseDrift(width);
-      drift = baseDrift.map((h) => h + Math.random() * 4);
-      footprints = [];
-    };
-    window.addEventListener("resize", onResize);
 
     const getSnowHeightAt = (x: number) => {
       const col = Math.min(
@@ -160,6 +154,52 @@ export function FooterSnowdrift() {
       );
       return drift[col] ?? 16;
     };
+
+    const isPointOnBunny = (clientX: number, clientY: number) => {
+      if (!bunny.active || !canvas) return false;
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = width / rect.width;
+      const scaleY = height / rect.height;
+      const px = (clientX - rect.left) * scaleX;
+      const py = (clientY - rect.top) * scaleY;
+      return (
+        Math.abs(px - bunny.x) <= 26 && Math.abs(py - (bunny.y - 12)) <= 24
+      );
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (!isPointOnBunny(e.clientX, e.clientY)) return;
+      bunny.dir = (bunny.dir * -1) as 1 | -1;
+      bunny.phase = 0.05;
+      bunny.jumpAmp = 38;
+      if (bunny.x > 10 && bunny.x < width - 10) {
+        footprints.push({
+          x: bunny.x,
+          depth: 6,
+          opacity: 0.95,
+          dir: bunny.dir,
+        });
+      }
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (!canvas) return;
+      canvas.style.cursor = isPointOnBunny(e.clientX, e.clientY)
+        ? "pointer"
+        : "default";
+    };
+
+    window.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+
+    const onResize = () => {
+      if (!canvas) return;
+      width = canvas.width = canvas.offsetWidth || window.innerWidth;
+      baseDrift = createBaseDrift(width);
+      drift = baseDrift.map((h) => h + Math.random() * 4);
+      footprints = [];
+    };
+    window.addEventListener("resize", onResize);
 
     const addSnowToDrift = (x: number, size: number) => {
       const centerCol = Math.floor(x / step);
@@ -256,7 +296,7 @@ export function FooterSnowdrift() {
       }
     };
 
-       let lastTime = performance.now();
+    let lastTime = performance.now();
 
     const draw = (now: number) => {
       const dt = Math.min(0.05, (now - lastTime) / 1000) * 60;
@@ -323,16 +363,19 @@ export function FooterSnowdrift() {
         bunny.dir = Math.random() < 0.5 ? 1 : -1;
         bunny.x = bunny.dir === 1 ? -30 : width + 30;
         bunny.phase = 0;
+        bunny.jumpAmp = 15;
       }
 
       if (bunny.active) {
-        bunny.phase += 0.1 * dt;
+        const isHighJump = bunny.jumpAmp > 20;
+        bunny.phase += (isHighJump ? 0.085 : 0.1) * dt;
         const hopSin = Math.sin(bunny.phase);
-        const speed = (1.1 + hopSin * 1.35) * dt;
+        const speed = ((isHighJump ? 1.55 : 1.1) + hopSin * 1.35) * dt;
         bunny.x += bunny.dir * speed;
 
         if (bunny.phase >= Math.PI) {
           bunny.phase = 0;
+          bunny.jumpAmp = 15;
           if (bunny.x > 10 && bunny.x < width - 10) {
             footprints.push({
               x: bunny.x,
@@ -344,10 +387,10 @@ export function FooterSnowdrift() {
         }
 
         const snowH = getSnowHeightAt(bunny.x);
-        const jumpHeight = hopSin * 15;
-        const bunnyY = height - snowH + 2 - jumpHeight;
+        const jumpHeight = hopSin * bunny.jumpAmp;
+        bunny.y = height - snowH + 2 - jumpHeight;
 
-        drawBunny(bunny.x, bunnyY, bunny.dir, hopSin);
+        drawBunny(bunny.x, bunny.y, bunny.dir, hopSin);
 
         if (
           (bunny.dir === 1 && bunny.x > width + 40) ||
@@ -365,6 +408,8 @@ export function FooterSnowdrift() {
     return () => {
       cancelAnimationFrame(animationId);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointermove", onPointerMove);
     };
   }, []);
 
@@ -372,7 +417,7 @@ export function FooterSnowdrift() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 w-full"
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 w-full"
     />
   );
 }

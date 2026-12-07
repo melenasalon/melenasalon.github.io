@@ -189,7 +189,7 @@ export default function HomePage() {
 
                   <div className="space-y-1 text-center">
                     <p className="font-serif text-3xl leading-tight text-foreground">
-                      {master.name}
+                      Елена Миненкова
                     </p>
                     <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
                       {master.role}

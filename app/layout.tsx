@@ -107,7 +107,7 @@ export default function RootLayout({
         logo: "github.io",
         description:
         "Камерная студия косметологии, перманентного макияжа, пирсинга и прокола ушей в Омске и Калачинске. Мастер Елена Миненкова, стаж более 10 лет.",
-        telephone: "+7-950-217-79-71",
+        telephone: "+7 950 217 79 71",
         priceRange: "₽₽",
         founder: {
         "@type": "Person",

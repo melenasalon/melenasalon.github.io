@@ -83,7 +83,7 @@ export function CertificatesGallery() {
             type="button"
             onClick={() => setActiveIndex(index)}
             aria-label={`Открыть документ «${certificate.title}» крупным планом`}
-            className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-border/70 bg-card text-left shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40 hover:shadow-lg"
+            className="certificate-glow group relative aspect-[3/4] overflow-hidden rounded-2xl border border-primary/30 bg-card text-left focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
           >
             <Image
               src={certificate.src}

@@ -682,8 +682,11 @@ window.removeEventListener("pointerdown", onPointerDown);
 window.removeEventListener("pointermove", onPointerMove);
 };
 }, []);
-return (
-
-);
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[116px] w-full"
+    />
+  );
 }
-

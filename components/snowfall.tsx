@@ -101,6 +101,14 @@ interface Footprint {
   depth: number;
   opacity: number;
   dir: 1 | -1;
+  kind: "bunny" | "santa";
+}
+
+interface DroppedSack {
+  x: number;
+  dir: 1 | -1;
+  opacity: number;
+  dropProgress: number;
 }
 
 export function FooterSnowdrift() {
@@ -114,7 +122,7 @@ export function FooterSnowdrift() {
 
     let animationId: number;
     let width = (canvas.width = canvas.offsetWidth || window.innerWidth);
-    const height = (canvas.height = 112);
+    const height = (canvas.height = 116);
 
     const step = 4;
     const maxDrift = 40;
@@ -132,10 +140,10 @@ export function FooterSnowdrift() {
         return Math.max(12, 19 + wave1 + wave2 + wave3);
       });
     };
-
     let baseDrift = createBaseDrift(width);
     let drift = baseDrift.map((h) => h + Math.random() * 4);
     let footprints: Footprint[] = [];
+    let droppedSacks: DroppedSack[] = [];
 
     const bunny = {
       active: false,
@@ -144,8 +152,21 @@ export function FooterSnowdrift() {
       dir: 1 as 1 | -1,
       phase: 0,
       jumpAmp: 15,
-      nextSpawn: performance.now() + 4000,
     };
+
+    const santa = {
+      active: false,
+      x: -50,
+      y: height - 20,
+      dir: 1 as 1 | -1,
+      phase: 0,
+      hasSack: true,
+      fleeing: false,
+      lastStepHalf: -1,
+    };
+
+    let nextCharacter: "bunny" | "santa" = "bunny";
+    let nextSpawnTime = performance.now() + 3500;
 
     const getSnowHeightAt = (x: number) => {
       const col = Math.min(
@@ -158,35 +179,60 @@ export function FooterSnowdrift() {
     const isPointOnBunny = (clientX: number, clientY: number) => {
       if (!bunny.active || !canvas) return false;
       const rect = canvas.getBoundingClientRect();
-      const scaleX = width / rect.width;
-      const scaleY = height / rect.height;
-      const px = (clientX - rect.left) * scaleX;
-      const py = (clientY - rect.top) * scaleY;
+      const px = ((clientX - rect.left) * width) / rect.width;
+      const py = ((clientY - rect.top) * height) / rect.height;
       return (
         Math.abs(px - bunny.x) <= 26 && Math.abs(py - (bunny.y - 12)) <= 24
       );
     };
 
+    const isPointOnSanta = (clientX: number, clientY: number) => {
+      if (!santa.active || !canvas) return false;
+      const rect = canvas.getBoundingClientRect();
+      const px = ((clientX - rect.left) * width) / rect.width;
+      const py = ((clientY - rect.top) * height) / rect.height;
+      return (
+        Math.abs(px - santa.x) <= 26 && Math.abs(py - (santa.y - 22)) <= 28
+      );
+    };
+
     const onPointerDown = (e: PointerEvent) => {
-      if (!isPointOnBunny(e.clientX, e.clientY)) return;
-      bunny.dir = (bunny.dir * -1) as 1 | -1;
-      bunny.phase = 0.05;
-      bunny.jumpAmp = 38;
-      if (bunny.x > 10 && bunny.x < width - 10) {
-        footprints.push({
-          x: bunny.x,
-          depth: 6,
-          opacity: 0.95,
-          dir: bunny.dir,
-        });
+      if (isPointOnBunny(e.clientX, e.clientY)) {
+        bunny.dir = (bunny.dir * -1) as 1 | -1;
+        bunny.phase = 0.05;
+        bunny.jumpAmp = 38;
+        if (bunny.x > 10 && bunny.x < width - 10) {
+          footprints.push({
+            x: bunny.x,
+            depth: 6,
+            opacity: 0.95,
+            dir: bunny.dir,
+            kind: "bunny",
+          });
+        }
+        return;
+      }
+
+      if (isPointOnSanta(e.clientX, e.clientY) && !santa.fleeing) {
+        santa.fleeing = true;
+        if (santa.hasSack) {
+          santa.hasSack = false;
+          droppedSacks.push({
+            x: santa.x - santa.dir * 10,
+            dir: santa.dir,
+            opacity: 1,
+            dropProgress: 0,
+          });
+        }
       }
     };
 
     const onPointerMove = (e: PointerEvent) => {
       if (!canvas) return;
-      canvas.style.cursor = isPointOnBunny(e.clientX, e.clientY)
-        ? "pointer"
-        : "default";
+      const hover =
+        isPointOnBunny(e.clientX, e.clientY) ||
+        (isPointOnSanta(e.clientX, e.clientY) && !santa.fleeing);
+      canvas.style.cursor = hover ? "pointer" : "default";
     };
 
     window.addEventListener("pointerdown", onPointerDown);
@@ -198,6 +244,7 @@ export function FooterSnowdrift() {
       baseDrift = createBaseDrift(width);
       drift = baseDrift.map((h) => h + Math.random() * 4);
       footprints = [];
+      droppedSacks = [];
     };
     window.addEventListener("resize", onResize);
 
@@ -215,24 +262,20 @@ export function FooterSnowdrift() {
       }
 
       for (const fp of footprints) {
-        if (Math.abs(fp.x - x) < 28) {
-          fp.opacity -= 0.08;
+        if (Math.abs(fp.x - x) < 28) fp.opacity -= 0.08;
+      }
+      for (const sack of droppedSacks) {
+        if (Math.abs(sack.x - x) < 32 && sack.dropProgress >= 1) {
+          sack.opacity -= 0.025;
         }
       }
     };
 
-    const drawBunny = (
-      x: number,
-      y: number,
-      dir: 1 | -1,
-      hopSin: number
-    ) => {
+    const drawBunny = (x: number, y: number, dir: 1 | -1, hopSin: number) => {
       ctx.save();
       ctx.translate(x, y);
       ctx.scale(dir, 1);
-
-      const tilt = (hopSin - 0.35) * -0.22;
-      ctx.rotate(tilt);
+      ctx.rotate((hopSin - 0.35) * -0.22);
 
       ctx.shadowColor = "rgba(130, 105, 78, 0.5)";
       ctx.shadowBlur = 7;
@@ -275,6 +318,145 @@ export function FooterSnowdrift() {
 
       ctx.restore();
     };
+    const drawSackShape = (
+      x: number,
+      y: number,
+      dir: 1 | -1,
+      opacity: number,
+      tilt = -0.25
+    ) => {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, opacity);
+      ctx.translate(x, y);
+      ctx.scale(dir, 1);
+      ctx.rotate(tilt);
+
+      ctx.shadowColor = "rgba(90, 60, 45, 0.4)";
+      ctx.shadowBlur = 5;
+
+      ctx.fillStyle = "#b91c1c";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 8.5, 10.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#991b1b";
+      ctx.beginPath();
+      ctx.moveTo(-3.5, -9);
+      ctx.lineTo(3.5, -9);
+      ctx.lineTo(5, -13.5);
+      ctx.lineTo(-5, -13.5);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = "#f5d08a";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(-4, -9.2);
+      ctx.lineTo(4, -9.2);
+      ctx.stroke();
+
+      ctx.restore();
+    };
+
+    const drawSanta = (
+      x: number,
+      y: number,
+      dir: 1 | -1,
+      phase: number,
+      hasSack: boolean,
+      fleeing: boolean
+    ) => {
+      const stride = Math.sin(phase);
+      const bob = Math.abs(stride) * (fleeing ? 3.5 : 1.8);
+
+      ctx.save();
+      ctx.translate(x, y - bob);
+      ctx.scale(dir, 1);
+      if (fleeing) ctx.rotate(0.14);
+
+      if (hasSack) {
+        drawSackShape(-11, -22 + Math.cos(phase * 2) * 1.2, 1, 1, -0.35);
+      }
+
+      ctx.shadowColor = "rgba(95, 70, 50, 0.45)";
+      ctx.shadowBlur = 6;
+      ctx.shadowOffsetY = 2;
+
+      ctx.fillStyle = "#3b2f2a";
+      ctx.beginPath();
+      ctx.ellipse(-3 + stride * 5, -2.5, 4.2, 2.3, 0, 0, Math.PI * 2);
+      ctx.ellipse(3 - stride * 5, -2.5, 4.2, 2.3, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#c81e1e";
+      ctx.beginPath();
+      ctx.moveTo(-10, -4);
+      ctx.lineTo(10, -4);
+      ctx.lineTo(7, -27);
+      ctx.lineTo(-7, -27);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(-10.5, -6.5, 21, 3.2);
+      ctx.fillRect(1.5, -26, 3, 20);
+
+      ctx.fillStyle = "#7f1d1d";
+      ctx.fillRect(-8, -17, 16, 2.6);
+      ctx.fillStyle = "#f5d08a";
+      ctx.fillRect(1, -17.4, 3.4, 3.4);
+
+      ctx.strokeStyle = "#c81e1e";
+      ctx.lineWidth = 4.2;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(2, -23);
+      ctx.lineTo(8 - stride * 3, -16);
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(8.5 - stride * 3, -15.5, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (!fleeing) {
+        ctx.strokeStyle = "#e8c484";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(10 - stride * 3, -34);
+        ctx.lineTo(10 - stride * 3, 1);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "#fde2cf";
+      ctx.beginPath();
+      ctx.arc(1, -31, 4.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.moveTo(-2, -30);
+      ctx.quadraticCurveTo(8, -28, 7, -18);
+      ctx.quadraticCurveTo(1, -15, -3, -22);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#c81e1e";
+      ctx.beginPath();
+      ctx.moveTo(-4, -33);
+      ctx.lineTo(6, -33);
+      ctx.lineTo(-4, -41);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(-4.8, -35, 11.2, 2.8);
+      ctx.beginPath();
+      ctx.arc(-5, -41, 2.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    };
 
     const drawFootprints = () => {
       for (const fp of footprints) {
@@ -285,13 +467,19 @@ export function FooterSnowdrift() {
         ctx.save();
         ctx.translate(fp.x, y);
         ctx.scale(fp.dir, 1);
-        ctx.fillStyle = `rgba(175, 152, 124, ${fp.opacity * 0.55})`;
+        ctx.fillStyle = `rgba(175, 152, 124, ${fp.opacity * 0.58})`;
 
-        ctx.beginPath();
-        ctx.ellipse(-4, 0, 3.8, 1.5, 0, 0, Math.PI * 2);
-        ctx.ellipse(2, 1.8, 3.6, 1.4, 0, 0, Math.PI * 2);
-        ctx.ellipse(7, -0.5, 2.2, 1.1, 0, 0, Math.PI * 2);
-        ctx.fill();
+        if (fp.kind === "bunny") {
+          ctx.beginPath();
+          ctx.ellipse(-4, 0, 3.8, 1.5, 0, 0, Math.PI * 2);
+          ctx.ellipse(2, 1.8, 3.6, 1.4, 0, 0, Math.PI * 2);
+          ctx.ellipse(7, -0.5, 2.2, 1.1, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 5.2, 2.1, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
         ctx.restore();
       }
     };
@@ -352,18 +540,42 @@ export function FooterSnowdrift() {
         ctx.restore();
       }
 
-      for (const fp of footprints) {
-        fp.opacity -= 0.0012 * dt;
-      }
+      for (const fp of footprints) fp.opacity -= 0.0012 * dt;
       footprints = footprints.filter((fp) => fp.opacity > 0.01);
       drawFootprints();
 
-      if (!bunny.active && now >= bunny.nextSpawn) {
-        bunny.active = true;
-        bunny.dir = Math.random() < 0.5 ? 1 : -1;
-        bunny.x = bunny.dir === 1 ? -30 : width + 30;
-        bunny.phase = 0;
-        bunny.jumpAmp = 15;
+      for (const sack of droppedSacks) {
+        if (sack.dropProgress < 1) {
+          sack.dropProgress = Math.min(1, sack.dropProgress + 0.08 * dt);
+        } else {
+          sack.opacity -= 0.0014 * dt;
+        }
+        const snowH = getSnowHeightAt(sack.x);
+        const dropOffset = (1 - sack.dropProgress) * -18;
+        const sackY = height - snowH - 4 + dropOffset;
+        drawSackShape(sack.x, sackY, sack.dir, sack.opacity, 0.65);
+      }
+      droppedSacks = droppedSacks.filter((s) => s.opacity > 0.01);
+
+      if (!bunny.active && !santa.active && now >= nextSpawnTime) {
+        const dir = (Math.random() < 0.5 ? 1 : -1) as 1 | -1;
+        if (nextCharacter === "bunny") {
+          bunny.active = true;
+          bunny.dir = dir;
+          bunny.x = dir === 1 ? -30 : width + 30;
+          bunny.phase = 0;
+          bunny.jumpAmp = 15;
+          nextCharacter = "santa";
+        } else {
+          santa.active = true;
+          santa.dir = dir;
+          santa.x = dir === 1 ? -45 : width + 45;
+          santa.phase = 0;
+          santa.hasSack = true;
+          santa.fleeing = false;
+          santa.lastStepHalf = -1;
+          nextCharacter = "bunny";
+        }
       }
 
       if (bunny.active) {
@@ -382,14 +594,13 @@ export function FooterSnowdrift() {
               depth: 4 + Math.random() * 3,
               opacity: 0.85,
               dir: bunny.dir,
+              kind: "bunny",
             });
           }
         }
 
         const snowH = getSnowHeightAt(bunny.x);
-        const jumpHeight = hopSin * bunny.jumpAmp;
-        bunny.y = height - snowH + 2 - jumpHeight;
-
+        bunny.y = height - snowH + 2 - hopSin * bunny.jumpAmp;
         drawBunny(bunny.x, bunny.y, bunny.dir, hopSin);
 
         if (
@@ -397,7 +608,46 @@ export function FooterSnowdrift() {
           (bunny.dir === -1 && bunny.x < -40)
         ) {
           bunny.active = false;
-          bunny.nextSpawn = now + 14000 + Math.random() * 16000;
+          nextSpawnTime = now + 9000 + Math.random() * 9000;
+        }
+      }
+
+      if (santa.active) {
+        santa.phase += (santa.fleeing ? 0.24 : 0.09) * dt;
+        const speed = (santa.fleeing ? 3.2 : 0.72) * dt;
+        santa.x += santa.dir * speed;
+
+        const halfStep = Math.floor(santa.phase / Math.PI);
+        if (halfStep !== santa.lastStepHalf) {
+          santa.lastStepHalf = halfStep;
+          if (santa.x > 10 && santa.x < width - 10) {
+            footprints.push({
+              x: santa.x,
+              depth: 5 + Math.random() * 2,
+              opacity: 0.9,
+              dir: santa.dir,
+              kind: "santa",
+            });
+          }
+        }
+
+        const snowH = getSnowHeightAt(santa.x);
+        santa.y = height - snowH + 3;
+        drawSanta(
+          santa.x,
+          santa.y,
+          santa.dir,
+          santa.phase,
+          santa.hasSack,
+          santa.fleeing
+        );
+
+        if (
+          (santa.dir === 1 && santa.x > width + 55) ||
+          (santa.dir === -1 && santa.x < -55)
+        ) {
+          santa.active = false;
+          nextSpawnTime = now + 9000 + Math.random() * 9000;
         }
       }
 
@@ -415,9 +665,9 @@ export function FooterSnowdrift() {
 
   return (
     <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 w-full"
-    />
-  );
+ref={canvasRef}
+aria-hidden="true"
+className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[116px] w-full"
+/>
+);
 }

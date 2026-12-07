@@ -205,8 +205,9 @@ export const awards = {
       issuer: "Школа Оксаны Давыдовой",
       year: "2024",
       category: "Косметология",
-      width: 956,
-      height: 1280,
+      width: 1200,
+      height: 900,
+
     },
     {
       src: "assets/certificates/peel-correction-course.jpg",

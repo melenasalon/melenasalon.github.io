@@ -256,14 +256,19 @@ export function FooterSnowdrift() {
       }
     };
 
+       let lastTime = performance.now();
+
     const draw = (now: number) => {
+      const dt = Math.min(0.05, (now - lastTime) / 1000) * 60;
+      lastTime = now;
+
       ctx.clearRect(0, 0, width, height);
 
-      if (Math.random() < 0.15) {
+      if (Math.random() < 0.15 * dt) {
         addSnowToDrift(Math.random() * width, Math.random() * 4 + 3);
       }
 
-      const meltRate = 0.015;
+      const meltRate = 0.015 * dt;
       const nextDrift = [...drift];
       for (let i = 0; i < drift.length; i++) {
         const prev = drift[i > 0 ? i - 1 : i];
@@ -308,7 +313,7 @@ export function FooterSnowdrift() {
       }
 
       for (const fp of footprints) {
-        fp.opacity -= 0.0012;
+        fp.opacity -= 0.0012 * dt;
       }
       footprints = footprints.filter((fp) => fp.opacity > 0.01);
       drawFootprints();
@@ -321,9 +326,9 @@ export function FooterSnowdrift() {
       }
 
       if (bunny.active) {
-        bunny.phase += 0.11;
+        bunny.phase += 0.1 * dt;
         const hopSin = Math.sin(bunny.phase);
-        const speed = 1.15 + hopSin * 1.45;
+        const speed = (1.1 + hopSin * 1.35) * dt;
         bunny.x += bunny.dir * speed;
 
         if (bunny.phase >= Math.PI) {

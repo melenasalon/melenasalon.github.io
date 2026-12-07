@@ -465,7 +465,7 @@ export default function HomePage() {
                       "min-h-12 rounded-full px-7 text-sm"
                     )}
                   >
-                    <Phone className="size-4" />
+                    <Phone className="mr-2 size-4" />
                     Позвонить мастеру
                   </a>
                   <div className="flex flex-col gap-3 sm:flex-row">
@@ -482,7 +482,7 @@ export default function HomePage() {
                             "min-h-12 flex-1 rounded-full px-5 text-sm"
                           )}
                         >
-                          <Icon className="size-4 text-primary" />
+                          <Icon className="mr-2 size-4 text-primary" />
                           {link.label}
                         </a>
                       );
@@ -592,7 +592,7 @@ export default function HomePage() {
                       "min-h-12 rounded-full px-7"
                     )}
                   >
-                    <Phone className="size-4" />
+                    <Phone className="mr-2 size-4" />
                     Позвонить
                   </a>
                   {socialLinks.map((link) => {
@@ -608,7 +608,7 @@ export default function HomePage() {
                           "min-h-12 rounded-full border-background/25 bg-transparent px-7 text-background hover:bg-background/10 hover:text-background"
                         )}
                       >
-                        <Icon className="size-4 text-primary" />
+                        <Icon className="mr-2 size-4 text-primary" />
                         {link.label}
                       </a>
                     );

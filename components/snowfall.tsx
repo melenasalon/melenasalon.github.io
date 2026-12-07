@@ -166,7 +166,7 @@ export function FooterSnowdrift() {
     };
 
     let nextCharacter: "bunny" | "santa" = "bunny";
-    let nextSpawnTime = performance.now() + 3500;
+    let nextSpawnTime = performance.now() + 2000;
 
     const getSnowHeightAt = (x: number) => {
       const col = Math.min(
@@ -651,6 +651,9 @@ export function FooterSnowdrift() {
         }
       }
 
+      animationId = requestAnimationFrame(draw);
+    };
+
     let isVisible = false;
 
     const observer = new IntersectionObserver(
@@ -660,33 +663,27 @@ export function FooterSnowdrift() {
           isVisible = true;
           lastTime = performance.now();
           if (!bunny.active && !santa.active) {
-            nextSpawnTime = Math.min(nextSpawnTime, lastTime + 2000);
-          }
-          animationId = requestAnimationFrame(draw);
-        } else if (!nowVisible && isVisible) {
-          isVisible = false;
-          cancelAnimationFrame(animationId);
-        }
-      },
-      { threshold: 0.05 }
-    );
+nextSpawnTime = Math.min(nextSpawnTime, lastTime + 2000);
+}
+animationId = requestAnimationFrame(draw);
+} else if (!nowVisible && isVisible) {
+isVisible = false;
+cancelAnimationFrame(animationId);
+}
+},
+{ threshold: 0.05 }
+);
+observer.observe(canvas);
+return () => {
+cancelAnimationFrame(animationId);
+observer.disconnect();
+window.removeEventListener("resize", onResize);
+window.removeEventListener("pointerdown", onPointerDown);
+window.removeEventListener("pointermove", onPointerMove);
+};
+}, []);
+return (
 
-    observer.observe(canvas);
-
-    return () => {
-      cancelAnimationFrame(animationId);
-      observer.disconnect();
-      window.removeEventListener("resize", onResize);
-      window.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("pointermove", onPointerMove);
-    };
-  }, []);
-
-  return (
-    <canvas
-ref={canvasRef}
-aria-hidden="true"
-className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[116px] w-full"
-/>
 );
 }
+

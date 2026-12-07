@@ -15,21 +15,27 @@ export function Snowfall() {
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    const step = 4; // шаг сетки рельефа сугроба в пикселях
-    const maxDrift = 16; // максимальная высота сугроба, чтобы не перекрывать текст внизу
+    const step = 4;
+    const maxDrift = 42;
 
-    const createInitialDrift = (w: number) => {
+    const createBaseDrift = (w: number) => {
       const cols = Math.ceil(w / step) + 2;
+      const p1 = Math.random() * Math.PI * 2;
+      const p2 = Math.random() * Math.PI * 2;
+      const p3 = Math.random() * Math.PI * 2;
+
       return Array.from({ length: cols }, (_, i) => {
-        const wave1 = Math.sin(i * 0.08) * 2.5;
-        const wave2 = Math.cos(i * 0.21) * 1.5;
-        return Math.max(3, 6.5 + wave1 + wave2);
+        const wave1 = Math.sin(i * 0.045 + p1) * 6;
+        const wave2 = Math.cos(i * 0.11 + p2) * 3.5;
+        const wave3 = Math.sin(i * 0.25 + p3) * 1.5;
+        return Math.max(10, 18 + wave1 + wave2 + wave3);
       });
     };
 
-    let drift = createInitialDrift(width);
+    let baseDrift = createBaseDrift(width);
+    let drift = baseDrift.map((h) => h + Math.random() * 4);
 
-    const count = width < 640 ? 28 : 50;
+    const count = width < 640 ? 32 : 55;
     const flakes = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
@@ -44,14 +50,15 @@ export function Snowfall() {
     const onResize = () => {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      drift = createInitialDrift(width);
+      baseDrift = createBaseDrift(width);
+      drift = baseDrift.map((h) => h + Math.random() * 4);
     };
     window.addEventListener("resize", onResize);
 
     const addSnowToDrift = (x: number, size: number) => {
       const centerCol = Math.floor(x / step);
-      const radius = 5; // ширина мягкого бугорка от одной снежинки
-      const amount = size * 0.22;
+      const radius = 7;
+      const amount = size * 0.45;
 
       for (let offset = -radius; offset <= radius; offset++) {
         const col = centerCol + offset;
@@ -63,18 +70,17 @@ export function Snowfall() {
     };
 
     const updateDrift = () => {
-      // Скорость таяния пропорциональна количеству и средней скорости снежинок
       const avgSpeed =
         flakes.reduce((acc, f) => acc + f.speedY, 0) / flakes.length;
-      const meltRate = (flakes.length * avgSpeed) / (width * 1.45);
+      const meltRate = (flakes.length * avgSpeed) / (width * 1.1);
 
       const nextDrift = [...drift];
       for (let i = 0; i < drift.length; i++) {
         const prev = drift[i > 0 ? i - 1 : i];
         const next = drift[i < drift.length - 1 ? i + 1 : i];
-        // Плавное сглаживание краёв + равномерное таяние
         const smoothed = drift[i] * 0.94 + (prev + next) * 0.03;
-        nextDrift[i] = Math.max(2.5, smoothed - meltRate);
+        const minLevel = baseDrift[i] ?? 14;
+        nextDrift[i] = Math.max(minLevel, smoothed - meltRate);
       }
       drift = nextDrift;
     };
@@ -101,13 +107,14 @@ export function Snowfall() {
       ctx.lineTo(width, height);
       ctx.closePath();
 
-      ctx.shadowColor = "rgba(180, 155, 120, 0.35)";
-      ctx.shadowBlur = 6;
-      ctx.shadowOffsetY = -1;
+      ctx.shadowColor = "rgba(155, 130, 98, 0.55)";
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = -2;
 
       const grad = ctx.createLinearGradient(0, height - maxDrift, 0, height);
-      grad.addColorStop(0, "rgba(255, 255, 255, 0.92)");
-      grad.addColorStop(1, "rgba(248, 244, 238, 0.96)");
+      grad.addColorStop(0, "#ffffff");
+      grad.addColorStop(0.65, "rgba(255, 253, 250, 0.98)");
+      grad.addColorStop(1, "rgba(245, 239, 231, 0.98)");
       ctx.fillStyle = grad;
       ctx.fill();
       ctx.restore();
@@ -156,7 +163,7 @@ export function Snowfall() {
           drift.length - 1,
           Math.max(0, Math.floor(f.x / step))
         );
-        const groundY = height - (drift[col] ?? 4);
+        const groundY = height - (drift[col] ?? 14);
 
         if (f.y >= groundY) {
           addSnowToDrift(f.x, f.size);

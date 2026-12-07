@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Script from "next/script";
-import { Snowfall } from "@/components/snowfall";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 import { Cormorant_Garamond, Geist } from "next/font/google";

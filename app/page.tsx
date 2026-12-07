@@ -394,14 +394,14 @@ export default function HomePage() {
                 </p>
               </div>
               <a
-                href="tel:+79502177971"
+                href={studio.phoneHref}
                 className={cn(
                   buttonVariants({ size: "lg" }),
                   "min-h-14 shrink-0 rounded-full px-8 text-base"
                 )}
               >
-                <Phone className="size-5" />
-                +7 950 217-79-71
+                <Phone className="mr-2.5 size-5" />
+                {studio.phone}
               </a>
             </div>
           </div>

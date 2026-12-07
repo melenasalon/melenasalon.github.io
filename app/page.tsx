@@ -544,16 +544,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section
+           <section
         id="contacts"
-        className="scroll-mt-24 bg-background py-20 sm:py-24"
+        className="scroll-mt-24 border-t border-border/70 py-16 sm:py-24"
       >
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl space-y-3 text-center">
-            <p className="text-xs uppercase tracking-[0.28em] text-muted-foreground">
+          <div className="max-w-2xl space-y-3">
+            <p className="text-xs uppercase tracking-[0.26em] text-muted-foreground">
               Контакты и часы работы
             </p>
-            <h2 className="font-serif text-4xl leading-tight text-foreground sm:text-5xl">
+            <h2 className="font-serif text-3xl leading-[1.1] tracking-tight text-foreground sm:text-5xl">
               Буду рада видеть вас в студии «МЕлена»
             </h2>
             <p className="text-base leading-relaxed text-muted-foreground">
@@ -562,43 +562,47 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-12 overflow-hidden rounded-[2rem] border border-primary/25 bg-foreground text-background shadow-2xl shadow-foreground/20">
-            <div className="grid gap-10 p-7 sm:p-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:p-14">
-              <div className="flex flex-col gap-6">
+          <div className="mt-10 grid gap-6 rounded-[2rem] bg-foreground p-6 text-background shadow-sm sm:p-10 lg:grid-cols-[1.1fr_0.9fr] lg:p-12">
+            <div className="flex flex-col justify-between gap-8">
+              <div className="space-y-4">
+                <p className="text-xs uppercase tracking-[0.24em] text-primary">
+                  Запись
+                </p>
+                <h3 className="font-serif text-3xl leading-tight sm:text-4xl">
+                  Позвоните или напишите
+                </h3>
+                <p className="max-w-md text-sm leading-relaxed text-background/75 sm:text-base">
+                  Мастер подскажет свободное время и поможет подобрать
+                  подходящую процедуру. Telegram и MAX — на том же номере.
+                </p>
+              </div>
+
+              <div className="space-y-6">
                 <div className="space-y-3">
-                  <p className="text-xs uppercase tracking-[0.3em] text-primary">
-                    Запись
-                  </p>
-                  <h3 className="font-serif text-3xl leading-tight sm:text-4xl">
-                    Позвоните или напишите
-                  </h3>
-                  <p className="max-w-md text-sm leading-relaxed text-background/70 sm:text-base">
-                    Мастер подскажет свободное время и поможет подобрать
-                    подходящую процедуру. Telegram и MAX — на том же номере.
-                  </p>
-                </div>
-                <div className="space-y-2">
-                  <p className="text-xs uppercase tracking-[0.2em] text-background/50">
+                  <p className="text-xs uppercase tracking-[0.22em] text-background/55">
                     Телефон
                   </p>
-                  <a
-                    href={studio.phoneHref}
-                    className="inline-flex min-h-12 items-center font-serif text-3xl text-primary transition-colors hover:text-primary/80 sm:text-4xl"
-                  >
-                    {studio.phone}
-                  </a>
+                  <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+                    <a
+                      href={studio.phoneHref}
+                      className="font-serif text-3xl tracking-tight text-background transition-colors hover:text-primary sm:text-4xl"
+                    >
+                      {studio.phone}
+                    </a>
+                    <a
+                      href={studio.phoneHref}
+                      className={cn(
+                        buttonVariants({ size: "lg" }),
+                        "min-h-12 shrink-0 rounded-full px-7"
+                      )}
+                    >
+                      <Phone className="mr-2 size-4" />
+                      Позвонить
+                    </a>
+                  </div>
                 </div>
-                <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                  <a
-                    href={studio.phoneHref}
-                    className={cn(
-                      buttonVariants({ size: "lg" }),
-                      "min-h-12 rounded-full px-7"
-                    )}
-                  >
-                    <Phone className="mr-2 size-4" />
-                    Позвонить
-                  </a>
+
+                <div className="flex flex-wrap items-center gap-3">
                   {socialLinks.map((link) => {
                     const Icon = socialIcons[link.label];
                     return (
@@ -609,7 +613,7 @@ export default function HomePage() {
                         rel="noopener noreferrer"
                         className={cn(
                           buttonVariants({ variant: "outline", size: "lg" }),
-                          "min-h-12 rounded-full border-background/25 bg-transparent px-7 text-background hover:bg-background/10 hover:text-background"
+                          "min-h-12 gap-3 rounded-full border-background/25 bg-transparent px-6 text-background hover:bg-background/10 hover:text-background"
                         )}
                       >
                         <Icon className="mr-2 size-4 text-primary" />
@@ -617,132 +621,94 @@ export default function HomePage() {
                       </a>
                     );
                   })}
-                 <ShareButton />
-                </div>
-
-                <div className="flex flex-1 flex-col gap-4 rounded-2xl border border-background/15 bg-background/5 p-5 sm:flex-row sm:items-center">
-                  <a
-                    href={socialLinks[0].href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Открыть чат с мастером в Telegram по QR-коду"
-                    className="mx-auto w-40 shrink-0 overflow-hidden rounded-xl bg-white p-2 transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-primary/40 sm:mx-0"
-                  >
-                    <Image
-                      src="assets/messenger-qr.png"
-                      alt="QR-код для быстрого перехода в мессенджер Telegram"
-                      width={765}
-                      height={765}
-                      className="h-auto w-full"
-                    />
-                  </a>
-                  <div className="space-y-1 text-center sm:text-left">
-                    <div className="flex items-center justify-center gap-2 text-background/60 sm:justify-start">
-                      <QrCode className="size-4 text-primary" />
-                      <span className="text-xs uppercase tracking-[0.2em]">
-                        QR-код
-                      </span>
-                    </div>
-                    <p className="text-sm leading-relaxed text-background/85">
-                      Наведите камеру телефона — откроется чат с мастером в
-                      Telegram.
-                    </p>
-                  </div>
+                  <ShareButton className="px-6" />
                 </div>
               </div>
 
-              <div className="flex flex-col gap-4">
-                <div className="overflow-hidden rounded-2xl border border-background/15 bg-background/5">
-                  <div
-                    role="img"
-                    aria-label={`Схема расположения студии: ${locations
-                      .map((location) => location.address)
-                      .join("; ")}`}
-                    className="relative h-52 overflow-hidden sm:h-56"
-                  >
-                    <div
-                      aria-hidden
-                      className="pattern-dots-warm absolute inset-0 opacity-70"
-                    />
-                    <div
-                      aria-hidden
-                      className="absolute left-0 right-0 top-1/3 h-4 bg-background/10"
-                    />
-                    <div
-                      aria-hidden
-                      className="absolute inset-y-0 left-[38%] w-4 bg-background/10"
-                    />
-                    <div
-                      aria-hidden
-                      className="absolute -left-10 bottom-10 right-1/2 h-3 rotate-12 bg-background/10"
-                    />
-                    <div
-                      aria-hidden
-                      className="absolute -right-10 top-12 left-1/2 h-3 -rotate-6 bg-background/10"
-                    />
-                    <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
-                      <span className="relative mx-auto flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-foreground/30">
-                        <span
-                          aria-hidden
-                          className="pulse-dot absolute inset-0 rounded-full border-2 border-primary/50"
-                        />
-                        <MapPin className="size-5" />
-                      </span>
-                      <span className="mt-2 inline-block rounded-full bg-foreground/80 px-3 py-1 text-[11px] font-medium tracking-wide text-background backdrop-blur">
-                        Омск · Калачинск
-                      </span>
-                    </div>
+              <div className="flex items-center gap-5 rounded-2xl border border-background/12 bg-background/5 p-4">
+                <div className="shrink-0 rounded-xl bg-white p-2">
+                  <Image
+                    src="/assets/messenger-qr.png"
+                    alt="QR-код для быстрого перехода в мессенджер Telegram"
+                    width={108}
+                    height={108}
+                    className="h-[108px] w-[108px]"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-primary">
+                    <QrCode className="size-4" />
+                    <span>QR-код</span>
                   </div>
-                  <div className="space-y-3 border-t border-background/15 p-5">
-                    {locations.map((location) => (
-                      <div
-                        key={location.city}
-                        className="flex items-start gap-3"
-                      >
-                        <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
-                        <div className="space-y-1">
-                          <p className="text-xs uppercase tracking-[0.2em] text-background/50">
-                            Адрес · {location.city}
-                          </p>
-                          <a
-                            href={location.mapUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-sm leading-relaxed text-background/85 underline-offset-4 transition-colors hover:text-primary hover:underline"
-                          >
-                            {location.address}
-                          </a>
-                        </div>
-                      </div>
-                    ))}
+                  <p className="text-sm leading-relaxed text-background/80">
+                    Наведите камеру телефона — откроется чат с мастером в
+                    Telegram.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between gap-6">
+              <div className="overflow-hidden rounded-2xl border border-background/12 bg-background/5">
+                <div
+                  className="relative h-48 w-full bg-background/5 p-5"
+                  style={{
+                    backgroundImage:
+                      "radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px)",
+                    backgroundSize: "18px 18px",
+                  }}
+                >
+                  <div className="flex h-full flex-col items-center justify-center gap-3">
+                    <div className="flex size-11 items-center justify-center rounded-full border border-primary/50 bg-primary/15 text-primary">
+                      <MapPin className="size-5" />
+                    </div>
+                    <span className="rounded-full border border-background/15 bg-foreground/90 px-4 py-1 text-xs font-medium tracking-wide text-background/90">
+                      Омск · Калачинск
+                    </span>
                   </div>
                 </div>
 
-                <div className="flex flex-1 flex-col rounded-2xl border border-background/15 bg-background/5 p-5">
-                  <div className="flex items-center gap-3 text-background/60">
-                    <Clock className="size-4 text-primary" />
-                    <span className="text-xs uppercase tracking-[0.2em]">
-                      График работы
-                    </span>
-                  </div>
-                  <ul className="mt-3 space-y-2 text-sm text-background/85">
-                    {workingHours.map((entry) => (
-                      <li
-                        key={entry.days}
-                        className="flex items-baseline justify-between gap-4"
+                <div className="divide-y divide-background/12 border-t border-background/12">
+                  {locations.map((location) => (
+                    <div key={location.city} className="space-y-1.5 p-5">
+                      <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-primary">
+                        <MapPin className="size-3.5" />
+                        <span>Адрес · {location.city}</span>
+                      </div>
+                      <a
+                        href={location.mapUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block text-sm leading-relaxed text-background/85 transition-colors hover:text-primary hover:underline hover:underline-offset-4"
                       >
-                        <span className="text-background/70">{entry.days}</span>
-                        <span className="whitespace-nowrap font-medium">
-                          {entry.time}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="mt-3 text-xs leading-relaxed text-background/60">
-                    Приём в Омске и Калачинске ведётся по предварительной
-                    записи.
-                  </p>
+                        {location.address}
+                      </a>
+                    </div>
+                  ))}
                 </div>
+              </div>
+
+              <div className="space-y-4 rounded-2xl border border-background/12 bg-background/5 p-5">
+                <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-primary">
+                  <Clock className="size-4" />
+                  <span>График работы</span>
+                </div>
+                <ul className="space-y-2.5 text-sm">
+                  {workingHours.map((item) => (
+                    <li
+                      key={item.days}
+                      className="flex items-center justify-between gap-4 border-b border-background/10 pb-2.5 last:border-b-0 last:pb-0"
+                    >
+                      <span className="text-background/70">{item.days}</span>
+                      <span className="font-medium text-background">
+                        {item.time}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-xs leading-relaxed text-background/65">
+                  Приём в Омске и Калачинске ведётся по предварительной записи.
+                </p>
               </div>
             </div>
           </div>

@@ -270,5 +270,8 @@ export function CertificatesGallery() {
               </figcaption>
             </figure>
           ) : null}
-);
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
 }

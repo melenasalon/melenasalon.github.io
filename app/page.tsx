@@ -29,6 +29,7 @@ import { CertificatesGallery } from "@/components/certificates-gallery";
 import { Reviews } from "@/components/reviews";
 import { GlowTitle } from "@/components/glow-title";
 import { ShareButton } from "@/components/share-button";
+import { MasterPortrait } from "@/components/master-portrait";
 import {
   advantages,
   awards,
@@ -177,14 +178,7 @@ export default function HomePage() {
                 />
                 <div className="relative flex flex-col items-center gap-6">
                   <div className="relative w-full overflow-hidden rounded-[1.6rem] border border-primary/20 bg-secondary/50">
-                    <Image
-                      src="assets/MElena.jpg"
-                      alt={`${master.name} — ${master.role}`}
-                      width={960}
-                      height={1280}
-                      sizes="(max-width: 1024px) 384px, 40vw"
-                      className="aspect-[3/4] w-full object-cover object-center"
-                    />
+                    <MasterPortrait />
                     <div
                       aria-hidden
                       className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-foreground/25 via-foreground/5 to-transparent"

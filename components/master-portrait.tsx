@@ -1,16 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Sparkles } from "lucide-react";
 
 export function MasterPortrait() {
   const [isSnegurochka, setIsSnegurochka] = useState(false);
-  const [burstKey, setBurstKey] = useState(0);
+  const [isFlashing, setIsFlashing] = useState(false);
+
+  useEffect(() => {
+    if (!isFlashing) return;
+    const timer = setTimeout(() => setIsFlashing(false), 750);
+    return () => clearTimeout(timer);
+  }, [isFlashing]);
 
   const handleToggle = () => {
     setIsSnegurochka((prev) => !prev);
-    setBurstKey((k) => k + 1);
+    setIsFlashing(true);
   };
 
   return (
@@ -53,13 +59,13 @@ export function MasterPortrait() {
         }`}
       />
 
-      {burstKey > 0 && (
-        <span
-          key={burstKey}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 animate-out fade-out duration-1000 bg-radial from-white/85 via-primary/35 to-transparent"
-        />
-      )}
+      {/* Мягкая жемчужно-белая вспышка, которая полностью исчезает */}
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 bg-radial from-white/75 via-white/25 to-transparent transition-opacity duration-700 ${
+          isFlashing ? "opacity-100" : "opacity-0"
+        }`}
+      />
 
       <span className="pointer-events-none absolute right-3.5 bottom-3.5 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-foreground/70 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-md transition-transform duration-300 group-hover:scale-105">
         <Sparkles className="size-3.5 text-primary" />

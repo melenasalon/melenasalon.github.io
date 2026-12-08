@@ -288,3 +288,27 @@
   filter: drop-shadow(0 0 2px rgba(120, 98, 72, 0.85)) drop-shadow(0 0 5px rgba(255, 255, 255, 1));
   animation: title-sparkle var(--s-dur, 3.6s) ease-in-out var(--s-delay, 0s) infinite;
 }
+
+@keyframes portrait-sparkle-flash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.15) rotate(-45deg);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.1) rotate(45deg);
+  }
+}
+
+.portrait-sparkle {
+  position: absolute;
+  pointer-events: none;
+  color: #ffffff;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 1))
+    drop-shadow(0 0 8px rgba(197, 171, 128, 0.85));
+  animation: portrait-sparkle-flash var(--p-dur, 420ms) ease-out var(--p-delay, 0ms) forwards;
+}

@@ -13,13 +13,13 @@ interface FlashSpark {
 }
 
 function generateSparks(): FlashSpark[] {
-  return Array.from({ length: 14 }, (_, i) => ({
+  return Array.from({ length: 50 }, (_, i) => ({
     id: i,
-    top: `${(Math.random() * 86 + 7).toFixed(1)}%`,
-    left: `${(Math.random() * 86 + 7).toFixed(1)}%`,
-    size: Math.floor(Math.random() * 14) + 12, // 12–25 px
-    delay: Math.floor(Math.random() * 420), // старт вразнобой в первые 0.42 сек
-    dur: Math.floor(Math.random() * 140) + 340, // быстрая вспышка 0.34–0.48 сек
+    top: `${(Math.random() * 90 + 5).toFixed(1)}%`,
+    left: `${(Math.random() * 90 + 5).toFixed(1)}%`,
+    size: Math.floor(Math.random() * 14) + 10, // 10–23 px
+    delay: Math.floor(Math.random() * 520), // каскад в первые 0.52 сек
+    dur: Math.floor(Math.random() * 150) + 320, // быстрая вспышка 0.32–0.47 сек
   }));
 }
 
@@ -30,7 +30,7 @@ export function MasterPortrait() {
 
   useEffect(() => {
     if (burstId === 0) return;
-    const timer = setTimeout(() => setSparks([]), 950);
+    const timer = setTimeout(() => setSparks([]), 1050);
     return () => clearTimeout(timer);
   }, [burstId]);
 
@@ -46,7 +46,7 @@ export function MasterPortrait() {
       onClick={handleToggle}
       aria-pressed={isSnegurochka}
       aria-label="Фотография Елены Миненковой"
-      className="relative block aspect-[3/4] w-full cursor-default overflow-hidden bg-secondary/50 text-left focus-visible:outline-none"
+      className="relative block aspect-[3/4] w-full cursor-default overflow-hidden bg-[#161412] text-left focus-visible:outline-none"
     >
       <Image
         src="/assets/MElena.jpg"

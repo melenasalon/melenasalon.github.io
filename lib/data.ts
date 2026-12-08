@@ -671,8 +671,8 @@ export const workingHours = [
 export const socialLinks = [
   {
     label: "Telegram",
-    href: "https://t.me/+79502177971",
-    handle: "Написать в Telegram",
+    href: "https://t.me/ElenaMinenkova0",
+    handle: "@ElenaMinenkova0",
   },
   {
     label: "MAX",

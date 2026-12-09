@@ -39,7 +39,7 @@ jobs:
             ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-
 
       - name: Build static site
-        run: npm run build
+        run: node scripts/generate-yml.mjs && npm run build
         env:
           BASE_PATH: ""
 

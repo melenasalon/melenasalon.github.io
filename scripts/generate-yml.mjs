@@ -70,6 +70,6 @@ ${offersXml}
 </yml_catalog>
 `;
 
-const outPath = path.join(process.cwd(), "public", "services.yml");
+const outPath = path.join(process.cwd(), "public", "services.xml");
 fs.writeFileSync(outPath, yml, "utf8");
 console.log("Generated public/services.yml successfully");

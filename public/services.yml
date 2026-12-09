@@ -1,69 +1,181 @@
-import { directions, studio } from "@/lib/data";
-
-export const dynamic = "force-static";
-
-function escapeXml(str: string) {
-  return str
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
-}
-
-export async function GET() {
-  const siteUrl = "https://" + "melenasalon.github.io";
-  const now = new Date().toISOString().slice(0, 16).replace("T", " ");
-
-  const categoriesXml = directions
-    .map(
-      (cat, idx) =>
-        `      <category id="${idx + 1}">${escapeXml(cat.name)}</category>`
-    )
-    .join("\n");
-
-  let offerIndex = 1;
-  const offersXml = directions
-    .flatMap((cat, catIdx) =>
-      cat.services.map((item) => {
-        const numericPrice = item.price.replace(/\D/g, "") || "1000";
-        const offerId = `srv-${offerIndex++}`;
-        const desc = `${item.name} (${item.price}) в студии красоты МЕлена в Омске и Калачинске. Мастер Елена Миненкова, стаж более 10 лет.`;
-
-        return `      <offer id="${offerId}" available="true">
-        <name>${escapeXml(item.name)}</name>
-        <url>${siteUrl}/#services</url>
-        <price>${numericPrice}</price>
-        <currencyId>RUR</currencyId>
-        <categoryId>${catIdx + 1}</categoryId>
-        <picture>${siteUrl}/assets/og-elena.jpg</picture>
-        <description>${escapeXml(desc)}</description>
-      </offer>`;
-      })
-    )
-    .join("\n");
-
-  const yml = `<?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="${now}">
+<?xml version="1.0" encoding="UTF-8"?>
+<yml_catalog date="2026-12-09 13:25">
   <shop>
-    <name>${escapeXml(studio.name)}</name>
+    <name>Студия красоты МЕлена</name>
     <company>Студия красоты МЕлена — Елена Миненкова</company>
-    <url>${siteUrl}</url>
+    <url>https://github.io</url>
     <currencies>
       <currency id="RUR" rate="1"/>
     </currencies>
     <categories>
-${categoriesXml}
+      <category id="1">Косметология</category>
+      <category id="2">Перманентный макияж</category>
+      <category id="3">Пирсинг</category>
+      <category id="4">Прокол ушей</category>
     </categories>
     <offers>
-${offersXml}
+      <offer id="srv-1" available="true">
+        <name>Увеличение губ</name>
+        <url>https://github.io</url>
+        <price>12000</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://github.io</picture>
+        <description>Увеличение губ (от 12 000 ₽) в студии красоты МЕлена в Омске и Калачинске. Мастер Елена Миненкова, стаж более 10 лет.</description>
+      </offer>
+      <offer id="srv-2" available="true">
+        <name>Увлажнение губ</name>
+        <url>https://github.io</url>
+        <price>5000</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://github.io</picture>
+        <description>Увлажнение губ (от 5 000 ₽) в студии красоты МЕлена в Омске и Калачинске. Мастер Елена Миненкова, стаж более 10 лет.</description>
+      </offer>
+      <offer id="srv-3" available="true">
+        <name>Ботулинотерапия</name>
+        <url>https://github.io</url>
+        <price>200</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://github.io</picture>
+        <description>Ботулинотерапия (от 200 ₽ за единицу) в студии красоты МЕлена в Омске и Калачинске. Мастер Елена Миненкова, стаж более 10 лет.</description>
+      </offer>
+      <offer id="srv-4" available="true">
+        <name>Мезотерапия</name>
+        <url>https://github.io</url>
+        <price>1000</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://github.io</picture>
+        <description>Мезотерапия (от 1 000 ₽) в студии красоты МЕлена в Омске и Калачинске. Мастер Елена Миненкова, стаж более 10 лет.</description>
+      </offer>
+      <offer id="srv-5" available="true">
+        <name>Липолитики</name>
+        <url>https://github.io</url>
+        <price>2500</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://github.io</picture>
+        <description>Липолитики (от 2 500 ₽) в студии красоты МЕлена в Омске и Калачинске. Мастер Елена Миненкова, стаж более 10 лет.</description>
+      </offer>
+      <offer id="srv-6" available="true">
+        <name>Биоревитализация</name>
+        <url>https://github.io</url>
+        <price>4000</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://github.io</picture>
+        <description>Биоревитализация (от 4 000 ₽) в студии красоты МЕлена в Омске и Калачинске. Мастер Елена Миненкова, стаж более 10 лет.</description>
+      </offer>
+      <offer id="srv-7" available="true">
+        <name>Чистка лица</name>
+        <url>https://github.io</url>
+        <price>3000</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://github.io</picture>
+        <description>Чистка лица (от 3 000 ₽) в студии красоты МЕлена в Омске и Калачинске. Мастер Елена Миненкова, стаж более 10 лет.</description>
+      </offer>
+      <offer id="srv-8" available="true">
+        <name>Пилинг</name>
+        <url>https://github.io</url>
+        <price>1500</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://github.io</picture>
+        <description>Пилинг (от 1 500 ₽) в студии красоты МЕлена в Омске и Калачинске. Мастер Елена Миненкова, стаж более 10 лет.</description>
+      </offer>
+      <offer id="srv-9" available="true">
+        <name>Удаление папиллом</name>
+        <url>https://github.io</url>
+        <price>100</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://github.io</picture>
+        <description>Удаление папиллом (от 100 ₽) в студии красоты МЕлена в Омске и Калачинске. Мастер Елена Миненкова, стаж более 10 лет.</description>
+      </offer>
+      <offer id="srv-10" available="true">
+        <name>Брови пудра</name>
+        <url>https://github.io</url>
+        <price>7000</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://github.io</picture>
+        <description>Перманентный макияж бровей в технике пудра (7 000 ₽) в студии красоты МЕлена в Омске и Калачинске. Мастер Елена Миненкова.</description>
+      </offer>
+      <offer id="srv-11" available="true">
+        <name>Губы акварель</name>
+        <url>https://github.io</url>
+        <price>7000</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://github.io</picture>
+        <description>Перманентный макияж губ в технике акварель (7 000 ₽) в студии красоты МЕлена в Омске и Калачинске. Мастер Елена Миненкова.</description>
+      </offer>
+      <offer id="srv-12" available="true">
+        <name>Межресничка</name>
+        <url>https://github.io</url>
+        <price>4000</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://github.io</picture>
+        <description>Заполнение межресничного пространства век (4 000 ₽) в студии красоты МЕлена в Омске и Калачинске. Мастер Елена Миненкова.</description>
+      </offer>
+      <offer id="srv-13" available="true">
+        <name>Стрелка растушёвкой</name>
+        <url>https://github.io</url>
+        <price>6500</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://github.io</picture>
+        <description>Перманентная стрелка с растушёвкой (6 500 ₽) в студии красоты МЕлена в Омске и Калачинске. Мастер Елена Миненкова.</description>
+      </offer>
+      <offer id="srv-14" available="true">
+        <name>Классическая стрелка</name>
+        <url>https://github.io</url>
+        <price>6000</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://github.io</picture>
+        <description>Классическая перманентная стрелка (6 000 ₽) в студии красоты МЕлена в Омске и Калачинске. Мастер Елена Миненкова.</description>
+      </offer>
+      <offer id="srv-15" available="true">
+        <name>Удаление бровей лазер-ремувером</name>
+        <url>https://github.io</url>
+        <price>2000</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://github.io</picture>
+        <description>Удаление татуажа бровей лазер-ремувером (2 000 ₽) в студии красоты МЕлена в Омске и Калачинске. Мастер Елена Миненкова.</description>
+      </offer>
+      <offer id="srv-16" available="true">
+        <name>Удаление тату</name>
+        <url>https://github.io</url>
+        <price>2000</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://github.io</picture>
+        <description>Лазерное удаление тату (от 2 000 ₽) в студии красоты МЕлена в Омске и Калачинске. Мастер Елена Миненкова.</description>
+      </offer>
+      <offer id="srv-17" available="true">
+        <name>Пирсинг</name>
+        <url>https://github.io</url>
+        <price>1500</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>3</categoryId>
+        <picture>https://github.io</picture>
+        <description>Профессиональный пирсинг (от 1 500 ₽) с соблюдением медицинских норм в студии красоты МЕлена в Омске и Калачинске.</description>
+      </offer>
+      <offer id="srv-18" available="true">
+        <name>Прокол ушей</name>
+        <url>https://github.io</url>
+        <price>2000</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>4</categoryId>
+        <picture>https://github.io</picture>
+        <description>Аккуратный прокол ушей взрослым и детям (2 000 ₽) в студии красоты МЕлена в Омске и Калачинске.</description>
+      </offer>
     </offers>
   </shop>
-</yml_catalog>`;
-
-  return new Response(yml, {
-    headers: {
-      "Content-Type": "application/xml; charset=utf-8",
-    },
-  });
-}
+</yml_catalog>

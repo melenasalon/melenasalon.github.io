@@ -8,9 +8,9 @@ import { ScrollToTop } from "@/components/scroll-to-top";
 import { FooterSnowdrift, Snowfall } from "@/components/snowfall";
 import { Toaster } from "@/components/ui/sonner";
 import {
+  directions,
   locations,
   navItems,
-  serviceCategories,
   socialLinks,
   studio,
   workingHours,
@@ -97,6 +97,7 @@ export default function RootLayout({
             ym(114846681, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
           `}
         </Script>
+        
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -172,10 +173,10 @@ export default function RootLayout({
               hasOfferCatalog: {
                 "@type": "OfferCatalog",
                 name: "Услуги студии красоты МЕлена",
-                itemListElement: serviceCategories.map((category) => ({
+                itemListElement: directions.map((category) => ({
                   "@type": "OfferCatalog",
-                  name: category.title,
-                  itemListElement: category.items.map((item) => {
+                  name: category.name,
+                  itemListElement: category.services.map((item) => {
                     const numericPrice = item.price.replace(/\D/g, "");
                     const isStartingFrom = item.price
                       .toLowerCase()
@@ -207,6 +208,7 @@ export default function RootLayout({
             }),
           }}
         />
+
         <BridgeProvider />
         <SiteHeader appName={appName} />
         <main className="flex-1">{children}</main>

@@ -10,6 +10,7 @@ import { Toaster } from "@/components/ui/sonner";
 import {
   locations,
   navItems,
+  serviceCategories,
   socialLinks,
   studio,
   workingHours,
@@ -168,6 +169,41 @@ export default function RootLayout({
                 "Пирсинг",
                 "Прокол ушей",
               ],
+              hasOfferCatalog: {
+                "@type": "OfferCatalog",
+                name: "Услуги студии красоты МЕлена",
+                itemListElement: serviceCategories.map((category) => ({
+                  "@type": "OfferCatalog",
+                  name: category.title,
+                  itemListElement: category.items.map((item) => {
+                    const numericPrice = item.price.replace(/\D/g, "");
+                    const isStartingFrom = item.price
+                      .toLowerCase()
+                      .includes("от");
+
+                    return {
+                      "@type": "Offer",
+                      itemOffered: {
+                        "@type": "Service",
+                        name: item.name,
+                      },
+                      ...(numericPrice
+                        ? {
+                            priceSpecification: {
+                              "@type": isStartingFrom
+                                ? "PriceSpecification"
+                                : "UnitPriceSpecification",
+                              ...(isStartingFrom
+                                ? { minPrice: Number(numericPrice) }
+                                : { price: Number(numericPrice) }),
+                              priceCurrency: "RUB",
+                            },
+                          }
+                        : {}),
+                    };
+                  }),
+                })),
+              },
             }),
           }}
         />

@@ -67,22 +67,26 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-   const fontsCssUrl =
-    "https://googleapis.com";
+  const fontsOrigin = "https://fonts.googleapis.com";
+  const gstaticOrigin = "https://fonts.gstatic.com";
+  const fontsCssUrl =
+    fontsOrigin +
+    "/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Geist:wght@400;500;600&display=swap";
   const metrikaScriptUrl =
-    "https://yandex.ru";
+    "https://" + "mc.yandex.ru" + "/metrika/tag.js";
 
   return (
     <html lang="ru" className="font-sans">
       <head>
-        <link rel="preconnect" href="https://googleapis.com" />
+        <link rel="preconnect" href={fontsOrigin} />
         <link
           rel="preconnect"
-          href="https://gstatic.com"
+          href={gstaticOrigin}
           crossOrigin="anonymous"
         />
         <link rel="stylesheet" href={fontsCssUrl} />
       </head>
+
       <body className="flex min-h-screen flex-col bg-background antialiased">
         <Snowfall />
         <Script id="yandex-metrika" strategy="afterInteractive">

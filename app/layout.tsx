@@ -73,7 +73,7 @@ export default function RootLayout({
     fontsOrigin +
     "/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Geist:wght@400;500;600&display=swap";
   const metrikaScriptUrl =
-    "https://" + "mc.yandex.ru" + "/metrika/tag.js";
+    "https://" + "mc.yandex.ru" + "/metrika/tag.js?id=114846681";
 
   return (
     <html lang="ru" className="font-sans">
